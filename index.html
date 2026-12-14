@@ -1876,7 +1876,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
             </div>
 
             <div id="homeStatsContainer" class="v98-home">
-                <div id="v130GreetRow" class="flex items-center justify-between gap-2 mb-3 h-6"><p id="v130Greeting" class="text-sm md:text-base font-extrabold text-stone-500 dark:text-stone-400 truncate" aria-live="polite"></p><span id="v130Weather" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span></div>
+                <div id="v130GreetRow" class="flex items-center justify-between gap-2 mb-3 h-6"><p id="v130Greeting" class="flex-1 min-w-0 text-sm md:text-base font-extrabold text-stone-500 dark:text-stone-400 truncate" aria-live="polite"></p><span id="v417SocFace" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span><span id="v130Weather" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span></div>
                 <div class="v169-plate">
                 <div class="hero-image-container v104-hero shadow-sm border border-stone-200 dark:border-stone-800 bg-stone-200 dark:bg-neutral-900 group md:h-72 lg:h-96">
                     <div id="heroScene" class="absolute inset-0" style="display:none" aria-hidden="true">
@@ -2386,7 +2386,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v416</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v417</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2964,7 +2964,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v416</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v417</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3667,7 +3667,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v416';
+        const APP_VERSION = 'v417';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -6109,12 +6109,17 @@ window.setupSocSliders = function() {
             // v372：總里程里程碑 15,000 km 彩帶（只放一次；先放再記旗標，萬一函式還沒備好下次還會再試）
             try {
                 const totalKm372 = km + baseOdo;
-                if (totalKm372 >= 15000 && !localStorage.getItem('ev_life_milestone_15000')) {
+                const ms417 = Math.floor(totalKm372 / 1000) * 1000;
+                const last417 = parseInt(localStorage.getItem('ev_life_milestone_last') || '0', 10);
+                if (ms417 > 0 && last417 === 0) {
+                    localStorage.setItem('ev_life_milestone_last', String(ms417));
+                } else if (ms417 > last417) {
                     if (typeof window.fx160Confetti === 'function' && DOM.statTotalKm) window.fx160Confetti(DOM.statTotalKm);
-                    if (typeof window.showToast === 'function') window.showToast('🎉 總里程突破 15,000 公里！');
-                    localStorage.setItem('ev_life_milestone_15000', '1');
+                    if (typeof window.showToast === 'function') window.showToast('🎉 總里程突破 ' + ms417.toLocaleString() + ' 公里！');
+                    localStorage.setItem('ev_life_milestone_last', String(ms417));
                 }
             } catch (e) {}
+            try { if (typeof window.updateV417SocFace === 'function') window.updateV417SocFace(); } catch (e) {}
             if(DOM.statTotalKm) DOM.statTotalKm.textContent = (km + baseOdo).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 1});
             if(DOM.statAvgEfficiency) DOM.statAvgEfficiency.textContent = eff.toFixed(2);
 
@@ -12096,7 +12101,12 @@ function updateAbrpElevScrub(pct) {
     var KEY = 'AIzaSyAf88sAzYlzVpv6qK6g0rsvDLyz98tCZMU';
     var EMOJI = { CLEAR: '☀️', MOSTLY_CLEAR: '🌤️', PARTLY_CLOUDY: '⛅', MOSTLY_CLOUDY: '🌥️', CLOUDY: '☁️', LIGHT_RAIN: '🌦️', RAIN_SHOWERS: '🌦️', RAIN: '🌧️', HEAVY_RAIN: '🌧️', THUNDERSTORM: '⛈️', SNOW: '❄️', FOG: '🌫️', HAZE: '🌫️', WINDY: '💨' };
     var fetching = false;
-    function show(txt) { el.textContent = txt; el.style.display = ''; }
+    function show(txt) {
+        var cls = { '☀️': 'sun', '🌤️': 'sun', '⛅': 'cloud', '☁️': 'cloud', '🌫️': 'cloud', '🌦️': 'rain', '🌧️': 'rain', '⛈️': 'storm', '🌩️': 'storm', '❄️': 'snow', '🌨️': 'snow' };
+        var safe = String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        el.innerHTML = safe.replace(/(☀️|🌤️|⛅|☁️|🌫️|🌦️|🌧️|⛈️|🌩️|❄️|🌨️)/, function (m) { return '<span class="v417-wx v417-wx-' + cls[m] + '">' + m + '</span>'; });
+        el.style.display = '';
+    }
     function readJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     var cache = readJson('ev_life_greet_weather3');
     if (cache && cache.txt) show(cache.txt);
@@ -12933,5 +12943,79 @@ window.syncHeroScene();
         setTimeout(function() { if (typeof window.moveTabCar === 'function') window.moveTabCar(); }, 350);
         setTimeout(function() { if (typeof window.moveTabCar === 'function') window.moveTabCar(); }, 1200);
     </script>
+<style id="v417-cute">
+/* v417 可愛元素：天氣動畫／節日飄落／進度小車晃／按鈕按壓 */
+.v417-wx{ display:inline-block; }
+.v417-wx-sun{ animation:v417spin 9s linear infinite; }
+.v417-wx-cloud{ animation:v417drift 3.2s ease-in-out infinite alternate; }
+.v417-wx-rain{ animation:v417bob .9s ease-in-out infinite alternate; }
+.v417-wx-snow{ animation:v417sway 2.4s ease-in-out infinite alternate; }
+.v417-wx-storm{ animation:v417flash 1.6s ease-in-out infinite; }
+@keyframes v417spin{ to{ transform:rotate(360deg); } }
+@keyframes v417drift{ from{ transform:translateX(-1.5px); } to{ transform:translateX(1.5px); } }
+@keyframes v417bob{ from{ transform:translateY(-1px); } to{ transform:translateY(1.5px); } }
+@keyframes v417sway{ from{ transform:rotate(-14deg); } to{ transform:rotate(14deg); } }
+@keyframes v417flash{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+#view-home{ position:relative; }
+.v417-fall{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.v417-fall span{ position:absolute; top:-24px; animation-name:v417fall; animation-timing-function:linear; animation-iteration-count:infinite; will-change:transform; }
+@keyframes v417fall{ 0%{ transform:translate3d(0,-24px,0) rotate(0deg); } 50%{ transform:translate3d(var(--sway,14px),52vh,0) rotate(160deg); } 100%{ transform:translate3d(0,108vh,0) rotate(320deg); } }
+.cute-progress-car{ animation:v417carBob 1.8s ease-in-out infinite alternate; }
+@keyframes v417carBob{ from{ transform:translate(-50%,-56%) scaleX(-1); } to{ transform:translate(-50%,-44%) scaleX(-1); } }
+html:not(.lite) button:active{ transform:scale(.96); }
+html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
+@media (prefers-reduced-motion: reduce){ .v417-wx, .cute-progress-car{ animation:none; } html:not(.lite) button:active{ transform:none; } }
+</style>
+<script>
+// v417：節日飄落粒子＋電量表情
+(function () {
+    try {
+        var fest = document.documentElement.getAttribute('data-festival');
+        var home = document.getElementById('view-home');
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (fest && home && !reduced && !document.documentElement.classList.contains('lite')) {
+            var conf = {
+                christmas: ['❄', '#A8D8EA'], newyear: ['✦', '#E3C878'], cny: ['✦', '#D8A24A'],
+                lantern: ['•', '#F0B35E'], dragonboat: ['🍃', ''], midautumn: ['✦', '#E8D9A8'], halloween: ['🦇', '']
+            }[fest];
+            if (conf) {
+                var box = document.createElement('div');
+                box.className = 'v417-fall';
+                box.setAttribute('aria-hidden', 'true');
+                for (var i = 0; i < 14; i++) {
+                    var s = document.createElement('span');
+                    s.textContent = conf[0];
+                    if (conf[1]) s.style.color = conf[1];
+                    s.style.left = (Math.random() * 96) + '%';
+                    s.style.fontSize = (10 + Math.random() * 7) + 'px';
+                    s.style.opacity = (0.3 + Math.random() * 0.3).toFixed(2);
+                    s.style.setProperty('--sway', ((Math.random() * 28) - 14) + 'px');
+                    s.style.animationDuration = (7 + Math.random() * 6) + 's';
+                    s.style.animationDelay = (-Math.random() * 10) + 's';
+                    box.appendChild(s);
+                }
+                home.insertBefore(box, home.firstChild);
+            }
+        }
+    } catch (e) {}
+    window.updateV417SocFace = function () {
+        try {
+            var el = document.getElementById('v417SocFace');
+            if (!el || typeof AppState === 'undefined' || !AppState.records) return;
+            var latest = null;
+            AppState.records.forEach(function (r) {
+                var soc = parseFloat(r.endSoc);
+                if (!isFinite(soc)) return;
+                if (!latest || String(r.date) > String(latest.date)) latest = { date: r.date, soc: soc };
+            });
+            if (!latest) { el.style.display = 'none'; return; }
+            var face = latest.soc >= 80 ? '😊' : latest.soc >= 50 ? '🙂' : latest.soc >= 30 ? '😐' : latest.soc >= 15 ? '😟' : '😴';
+            el.textContent = face + ' ' + Math.round(latest.soc) + '%';
+            el.style.display = '';
+        } catch (e) {}
+    };
+    window.updateV417SocFace();
+})();
+</script>
 </body>
 </html>
