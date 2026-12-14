@@ -1800,6 +1800,14 @@ html:not(.dark):not([data-festival]):not(.lite) #view-home .v169-plate{ box-shad
 html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0 0 0 2px rgba(255,252,246,.1); }
 .v169-chart-empty{ padding:26px 8px; }
 </style>
+<style id="v408-hat-wear">
+/* v408：節日元素戴在相機鈕上方（plate 層，不被主圖裁切；節日期間問候列多留空間） */
+.v169-plate{ position:relative; }
+.fest-hat{ top:-26px; right:10px; width:56px; z-index:6; transform:rotate(-14deg); }
+.fest-corner{ top:-26px; right:10px; width:56px; z-index:6; }
+@media (min-width:768px){ .fest-hat,.fest-corner{ width:66px; right:12px; top:-30px; } }
+html[data-festival] #v130GreetRow{ margin-bottom:38px; }
+</style>
 </head>
 <body class="font-sans bg-[#faf8f4] dark:bg-black text-stone-800 dark:text-[#f5f5f4] min-h-screen antialiased selection:bg-cuteMint-200 font-bold relative slashed-zero">
 
@@ -1868,7 +1876,7 @@ html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0
             </div>
 
             <div id="homeStatsContainer" class="v98-home">
-                <div class="flex items-center justify-between gap-2 mb-3 h-6"><p id="v130Greeting" class="text-sm md:text-base font-extrabold text-stone-500 dark:text-stone-400 truncate" aria-live="polite"></p><span id="v130Weather" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span></div>
+                <div id="v130GreetRow" class="flex items-center justify-between gap-2 mb-3 h-6"><p id="v130Greeting" class="text-sm md:text-base font-extrabold text-stone-500 dark:text-stone-400 truncate" aria-live="polite"></p><span id="v130Weather" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span></div>
                 <div class="v169-plate">
                 <div class="hero-image-container v104-hero shadow-sm border border-stone-200 dark:border-stone-800 bg-stone-200 dark:bg-neutral-900 group md:h-72 lg:h-96">
                     <div id="heroScene" class="absolute inset-0" style="display:none" aria-hidden="true">
@@ -2070,18 +2078,18 @@ html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0
                             🗺️ 路線模擬
                         </button>
                     </div>
-                    <svg class="fest-hat" viewBox="0 0 140 120" aria-hidden="true"><path d="M30 92 C34 52 54 28 88 18 C80 34 82 50 94 64 C104 75 108 84 109 92 Z" fill="#C24B4B" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><circle cx="90" cy="16" r="12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3.5"/><rect x="20" y="88" width="100" height="22" rx="11" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3.5"/></svg>
+                    <button onclick="document.getElementById('heroImageUpload').click()" class="absolute top-4 right-4 w-10 h-10 md:w-12 md:h-12 bg-black/40 backdrop-blur-xl saturate-150 rounded-full flex items-center justify-center text-white transition active:scale-95 shadow-lg border border-white/20">
+                        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </button>
+                    <input type="file" id="heroImageUpload" class="hidden" accept="image/*" onchange="handleHeroImageUpload(event)">
+                </div>
+                <svg class="fest-hat" viewBox="0 0 140 120" aria-hidden="true"><path d="M30 92 C34 52 54 28 88 18 C80 34 82 50 94 64 C104 75 108 84 109 92 Z" fill="#C24B4B" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><circle cx="90" cy="16" r="12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3.5"/><rect x="20" y="88" width="100" height="22" rx="11" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3.5"/></svg>
                     <svg class="fest-corner fest-corner-halloween" viewBox="0 0 140 120" aria-hidden="true"><path d="M63 38 Q62 24 74 15 Q79 26 79 38 Z" fill="#4A7A5B" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><path d="M70 34 C40 34 24 54 24 76 C24 98 44 110 70 110 C96 110 116 98 116 76 C116 54 100 34 70 34 Z" fill="#E08A4C" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><path d="M52 40 C45 58 45 90 52 104 M88 40 C95 58 95 90 88 104" fill="none" stroke="rgba(62,58,57,.32)" stroke-width="3" stroke-linecap="round"/><polygon points="47,67 59,67 53,56" fill="#3E3A39"/><polygon points="81,67 93,67 87,56" fill="#3E3A39"/><polygon points="65,78 75,78 70,71" fill="#3E3A39"/><path d="M45 86 L55 93 L63 85 L71 93 L79 85 L87 93 L95 86 L91 99 Q70 107 49 99 Z" fill="#3E3A39"/></svg>
                     <svg class="fest-corner fest-corner-newyear" viewBox="0 0 140 120" aria-hidden="true"><line x1="85" y1="58" x2="110" y2="58" stroke="#D8A84C" stroke-width="4.5" stroke-linecap="round"/><line x1="83" y1="65.5" x2="104.6" y2="78" stroke="#D88A94" stroke-width="4.5" stroke-linecap="round"/><line x1="77.5" y1="71" x2="90" y2="92.6" stroke="#8AA8C8" stroke-width="4.5" stroke-linecap="round"/><line x1="70" y1="73" x2="70" y2="98" stroke="#D8A84C" stroke-width="4.5" stroke-linecap="round"/><line x1="62.5" y1="71" x2="50" y2="92.6" stroke="#D88A94" stroke-width="4.5" stroke-linecap="round"/><line x1="57" y1="65.5" x2="35.4" y2="78" stroke="#8AA8C8" stroke-width="4.5" stroke-linecap="round"/><line x1="55" y1="58" x2="30" y2="58" stroke="#D8A84C" stroke-width="4.5" stroke-linecap="round"/><line x1="57" y1="50.5" x2="35.4" y2="38" stroke="#D88A94" stroke-width="4.5" stroke-linecap="round"/><line x1="62.5" y1="45" x2="50" y2="23.4" stroke="#8AA8C8" stroke-width="4.5" stroke-linecap="round"/><line x1="70" y1="43" x2="70" y2="18" stroke="#D8A84C" stroke-width="4.5" stroke-linecap="round"/><line x1="77.5" y1="45" x2="90" y2="23.4" stroke="#D88A94" stroke-width="4.5" stroke-linecap="round"/><line x1="83" y1="50.5" x2="104.6" y2="38" stroke="#8AA8C8" stroke-width="4.5" stroke-linecap="round"/><circle cx="117" cy="58" r="3.6" fill="#D8A84C"/><circle cx="110.7" cy="81.5" r="3.6" fill="#D88A94"/><circle cx="93.5" cy="98.7" r="3.6" fill="#8AA8C8"/><circle cx="70" cy="105" r="3.6" fill="#D8A84C"/><circle cx="46.5" cy="98.7" r="3.6" fill="#D88A94"/><circle cx="29.3" cy="81.5" r="3.6" fill="#8AA8C8"/><circle cx="23" cy="58" r="3.6" fill="#D8A84C"/><circle cx="29.3" cy="34.5" r="3.6" fill="#D88A94"/><circle cx="46.5" cy="17.3" r="3.6" fill="#8AA8C8"/><circle cx="70" cy="11" r="3.6" fill="#D8A84C"/><circle cx="93.5" cy="17.3" r="3.6" fill="#D88A94"/><circle cx="110.7" cy="34.5" r="3.6" fill="#8AA8C8"/><circle cx="70" cy="58" r="8" fill="#F0C878" stroke="#3E3A39" stroke-width="3"/></svg>
                     <svg class="fest-corner fest-corner-cny" viewBox="0 0 140 120" aria-hidden="true"><path d="M22 86 Q70 112 118 86 L106 58 Q70 78 34 58 Z" fill="#E0B45C" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="70" cy="56" rx="30" ry="16" fill="#F0C878" stroke="#3E3A39" stroke-width="3.5"/><ellipse cx="58" cy="50" rx="11" ry="5" fill="rgba(255,255,255,.55)"/><circle cx="70" cy="86" r="10" fill="#B94A48" stroke="#3E3A39" stroke-width="3"/><text x="70" y="91" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFCF6">福</text></svg>
                     <svg class="fest-corner fest-corner-lantern" viewBox="0 0 140 120" aria-hidden="true"><line x1="70" y1="10" x2="70" y2="22" stroke="#C9A24C" stroke-width="3.5" stroke-linecap="round"/><circle cx="70" cy="8" r="3.5" fill="#E0B45C" stroke="#3E3A39" stroke-width="2.5"/><ellipse cx="70" cy="60" rx="43" ry="37" fill="#C24B4B" stroke="#3E3A39" stroke-width="3.5"/><ellipse cx="70" cy="60" rx="25" ry="37" fill="none" stroke="rgba(255,252,246,.5)" stroke-width="2.5"/><rect x="55" y="19" width="30" height="11" rx="3" fill="#E0B45C" stroke="#3E3A39" stroke-width="3"/><rect x="55" y="90" width="30" height="11" rx="3" fill="#E0B45C" stroke="#3E3A39" stroke-width="3"/><text x="70" y="71" text-anchor="middle" font-size="30" font-weight="900" fill="#F6D27A">福</text><path d="M60 103 L58 116 M70 104 L70 118 M80 103 L82 116" stroke="#E0B45C" stroke-width="3.5" stroke-linecap="round"/></svg>
                     <svg class="fest-corner fest-corner-dragonboat" viewBox="0 0 140 120" aria-hidden="true"><path d="M70 20 L114 94 Q70 108 26 94 Z" fill="#5A8A6B" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><path d="M70 20 Q54 58 44 100 M70 20 Q86 58 96 100" fill="none" stroke="rgba(62,58,57,.3)" stroke-width="3" stroke-linecap="round"/><path d="M42 70 Q70 79 98 70" fill="none" stroke="#E8D9B0" stroke-width="5" stroke-linecap="round"/><line x1="70" y1="24" x2="70" y2="98" stroke="#E8D9B0" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="20" r="6" fill="#E8D9B0" stroke="#3E3A39" stroke-width="3"/></svg>
                     <svg class="fest-corner fest-corner-midautumn" viewBox="0 0 140 120" aria-hidden="true"><circle cx="64" cy="58" r="44" fill="#F0D89A" stroke="#3E3A39" stroke-width="3.5"/><circle cx="46" cy="42" r="7" fill="rgba(216,190,122,.65)"/><circle cx="82" cy="72" r="9" fill="rgba(216,190,122,.65)"/><circle cx="56" cy="80" r="5" fill="rgba(216,190,122,.65)"/><path d="M30 100 Q30 86 46 86 Q52 74 68 78 Q84 74 90 86 Q104 88 102 100 Q66 108 30 100 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/><path d="M114 22 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z" fill="#E8C87A" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg>
-                    <button onclick="document.getElementById('heroImageUpload').click()" class="absolute top-4 right-4 w-10 h-10 md:w-12 md:h-12 bg-black/40 backdrop-blur-xl saturate-150 rounded-full flex items-center justify-center text-white transition active:scale-95 shadow-lg border border-white/20">
-                        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    </button>
-                    <input type="file" id="heroImageUpload" class="hidden" accept="image/*" onchange="handleHeroImageUpload(event)">
-                </div>
                 </div>
             <!-- v320：充電費率入口（tab bar 回五格，費率改從首頁進入） -->
             <button onclick="switchTab('rates')" class="relative w-full mt-4 mb-2 p-4 rounded-[2rem] bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-800/50 flex items-center justify-between shadow-sm active:scale-[0.98] transition-transform">
@@ -2378,7 +2386,7 @@ html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v407</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v408</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2956,7 +2964,7 @@ html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v407</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v408</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3659,7 +3667,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v407';
+        const APP_VERSION = 'v408';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -12081,7 +12089,7 @@ function updateAbrpElevScrub(pct) {
     })();
 </script>
 <script>
-// v407：首頁問候天氣（打開就抓目前定位抓天氣＋地區；10 分鐘內同地點不重抓省額度；拒絕定位則用上次位置）
+// v408：首頁問候天氣（打開就抓目前定位抓天氣＋地區；10 分鐘內同地點不重抓省額度；拒絕定位則用上次位置）
 (function initGreetWeather() {
     var el = document.getElementById('v130Weather');
     if (!el) return;
@@ -12090,11 +12098,11 @@ function updateAbrpElevScrub(pct) {
     var fetching = false;
     function show(txt) { el.textContent = txt; el.style.display = ''; }
     function readJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-    var cache = readJson('ev_life_greet_weather2');
+    var cache = readJson('ev_life_greet_weather3');
     if (cache && cache.txt) show(cache.txt);
     function save(txt, lat, lng, region) {
         show(txt);
-        try { localStorage.setItem('ev_life_greet_weather2', JSON.stringify({ txt: txt, t: Date.now(), lat: lat, lng: lng, region: region || '' })); } catch (e) {}
+        try { localStorage.setItem('ev_life_greet_weather3', JSON.stringify({ txt: txt, t: Date.now(), lat: lat, lng: lng, region: region || '' })); } catch (e) {}
     }
     async function fetchRegion(lat, lng) {
         try {
@@ -12108,8 +12116,21 @@ function updateAbrpElevScrub(pct) {
                     if (c.types.indexOf('administrative_area_level_2') >= 0 || c.types.indexOf('locality') >= 0) dist = c.long_name;
                 });
                 var name = dist || city;
-                return name ? name.replace(/(區|鄉|鎮|市|縣)$/, '') : '';
+                if (name) return name.replace(/(區|鄉|鎮|市|縣)$/, '');
             }
+        } catch (e) {}
+        try {
+            var r2 = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lng + '&localityLanguage=zh');
+            var d2 = await r2.json();
+            var n2 = (d2 && (d2.locality || d2.city)) || '';
+            if (n2) return n2.replace(/(區|鄉|鎮|市|縣)$/, '');
+        } catch (e) {}
+        try {
+            var r3 = await fetch('https://geocoding-api.open-meteo.com/v1/reverse?latitude=' + lat + '&longitude=' + lng + '&language=zh&count=1');
+            var d3 = await r3.json();
+            var it = d3 && d3.results && d3.results[0];
+            var n3 = it ? (it.name || it.admin2 || it.admin1 || '') : '';
+            if (n3) return n3.replace(/(區|鄉|鎮|市|縣)$/, '');
         } catch (e) {}
         return '';
     }
@@ -12124,7 +12145,7 @@ function updateAbrpElevScrub(pct) {
                     var type = (d.weatherCondition && d.weatherCondition.type) || '';
                     var desc = (d.weatherCondition && d.weatherCondition.description && d.weatherCondition.description.text) || '';
                     var region = await regionP;
-                    save((EMOJI[type] || '🌡️') + ' ' + (region ? region + ' ' : '') + (desc ? desc + ' ' : '') + Math.round(t) + '°C', lat, lng, region);
+                    save((region ? region + ' ' : '') + (EMOJI[type] || '🌡️') + desc + ' ' + Math.round(t) + '°C', lat, lng, region);
                     return true;
                 }
             }
@@ -12135,7 +12156,7 @@ function updateAbrpElevScrub(pct) {
             var t2 = d2 && d2.current && d2.current.temperature_2m;
             if (t2 !== undefined && t2 !== null) {
                 var region2 = await regionP;
-                save('🌡️ ' + (region2 ? region2 + ' ' : '') + Math.round(t2) + '°C', lat, lng, region2);
+                save((region2 ? region2 + ' ' : '') + '🌡️ ' + Math.round(t2) + '°C', lat, lng, region2);
                 return true;
             }
         } catch (e) {}
@@ -12153,7 +12174,7 @@ function updateAbrpElevScrub(pct) {
         navigator.geolocation.getCurrentPosition(function (pos) {
             var lat = pos.coords.latitude, lng = pos.coords.longitude;
             try { localStorage.setItem('ev_life_last_loc', JSON.stringify({ lat: lat, lng: lng, t: Date.now() })); } catch (e) {}
-            var c = readJson('ev_life_greet_weather2');
+            var c = readJson('ev_life_greet_weather3');
             var stale = !c || (Date.now() - c.t >= 600000) || c.region === undefined;
             var moved = !c || c.lat === undefined || distKm(c.lat, c.lng, lat, lng) > 3;
             if (force || stale || moved) {
@@ -12161,7 +12182,7 @@ function updateAbrpElevScrub(pct) {
             } else { fetching = false; }
         }, function () {
             fetching = false;
-            var c = readJson('ev_life_greet_weather2');
+            var c = readJson('ev_life_greet_weather3');
             if (!c || Date.now() - c.t >= 1800000) {
                 var loc = readJson('ev_life_last_loc');
                 if (loc && loc.lat && loc.lng) fetchFor(loc.lat, loc.lng);
@@ -12171,7 +12192,7 @@ function updateAbrpElevScrub(pct) {
     grabAndFetch(false);
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') {
-            var c = readJson('ev_life_greet_weather2');
+            var c = readJson('ev_life_greet_weather3');
             if (!c || Date.now() - c.t >= 1800000) grabAndFetch(true);
         }
     });
