@@ -1781,11 +1781,11 @@ html[data-festival="midautumn"] .v303-pure-chip { background-color: #F0D89A !imp
 /* v403：節日角落元素（主圖右上角，與聖誕帽同位置） */
 .fest-corner { display:none; position:absolute; top:0; right:14px; width:66px; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
 @media (min-width:768px){ .fest-corner{ width:78px; right:16px; top:0; } }
-html[data-festival="halloween"] .fest-corner-halloween{ display:block; transform:rotate(-8deg); }
+html[data-festival="halloween"] .fest-corner-halloween{ display:block; }
 html[data-festival="newyear"] .fest-corner-newyear{ display:block; }
-html[data-festival="cny"] .fest-corner-cny{ display:block; transform:rotate(-6deg); }
-html[data-festival="lantern"] .fest-corner-lantern{ display:block; transform:rotate(5deg); }
-html[data-festival="dragonboat"] .fest-corner-dragonboat{ display:block; transform:rotate(-10deg); }
+html[data-festival="cny"] .fest-corner-cny{ display:block; }
+html[data-festival="lantern"] .fest-corner-lantern{ display:block; }
+html[data-festival="dragonboat"] .fest-corner-dragonboat{ display:block; }
 html[data-festival="midautumn"] .fest-corner-midautumn{ display:block; }
 /* v403：深色模式層次（節日主題不動） */
 html.dark:not([data-festival]) .rpg-card{ background-image:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0) 42%); box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 16px 28px -18px rgba(0,0,0,.8); }
@@ -1803,9 +1803,9 @@ html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0
 <style id="v408-hat-wear">
 /* v408：節日元素戴在相機鈕上方（plate 層，不被主圖裁切；節日期間問候列多留空間） */
 .v169-plate{ position:relative; }
-.fest-hat{ top:-24px; right:12px; width:58px; z-index:6; transform:rotate(0deg); }
-.fest-corner{ top:-24px; right:12px; width:58px; z-index:6; }
-@media (min-width:768px){ .fest-hat,.fest-corner{ width:68px; right:14px; top:-28px; } }
+.fest-hat{ top:-24px; right:5px; width:58px; z-index:6; transform:rotate(0deg); }
+.fest-corner{ top:-24px; right:5px; width:58px; z-index:6; }
+@media (min-width:768px){ .fest-hat,.fest-corner{ width:68px; right:4px; top:-28px; } }
 html[data-festival] #v130GreetRow{ margin-bottom:38px; }
 </style>
 </head>
@@ -2386,7 +2386,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v413</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v415</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2964,7 +2964,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v413</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v415</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3667,7 +3667,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v413';
+        const APP_VERSION = 'v415';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
