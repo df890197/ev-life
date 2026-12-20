@@ -1818,7 +1818,7 @@ try { var u425 = new URL(location.href); if (u425.searchParams.has('v')) { u425.
 </script>
 <script>
 /* v426：字體大小早期套用，避免閃爍 */
-try { var fs426 = localStorage.getItem('ev_life_font_scale'); if (fs426 === 'lg') document.documentElement.style.fontSize = '17.5px'; else if (fs426 === 'xl') document.documentElement.style.fontSize = '19px'; } catch (e) {}
+try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 === 'lg' ? 110 : fs426 === 'xl' ? 120 : parseInt(fs426, 10); if (isFinite(fsPct) && fsPct !== 100) document.documentElement.style.fontSize = (16 * fsPct / 100) + 'px'; } catch (e) {}
 </script>
 </head>
 <body class="font-sans bg-[#faf8f4] dark:bg-black text-stone-800 dark:text-[#f5f5f4] min-h-screen antialiased selection:bg-cuteMint-200 font-bold relative slashed-zero">
@@ -2398,7 +2398,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); if (fs426 === 'lg'
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v432</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v434</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2841,13 +2841,13 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); if (fs426 === 'lg'
                         </div>
                         <!-- v426：字體大小 -->
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
-                            <span class="text-xs md:text-sm font-extrabold text-stone-500 dark:text-stone-400">🔠 字體大小</span>
-                            <div class="flex items-center bg-stone-200/70 dark:bg-neutral-900 p-1 rounded-3xl text-xs font-extrabold">
-                                <button type="button" id="fontScale-std" onclick="setFontScaleV426('std')" class="flex-1 py-2 rounded-2xl transition-colors">標準</button>
-                                <button type="button" id="fontScale-lg" onclick="setFontScaleV426('lg')" class="flex-1 py-2 rounded-2xl transition-colors">大</button>
-                                <button type="button" id="fontScale-xl" onclick="setFontScaleV426('xl')" class="flex-1 py-2 rounded-2xl transition-colors">特大</button>
+                            <span class="text-xs md:text-sm font-extrabold text-stone-500 dark:text-stone-400">🔠 字體大小 <span id="fontScaleLabel" class="text-amber-600 dark:text-amber-400 font-mono">100%</span></span>
+                            <div class="flex items-center gap-3 px-1">
+                                <span class="text-xs font-extrabold text-stone-400">A</span>
+                                <input type="range" id="fontScaleSlider" min="90" max="125" step="5" value="100" oninput="setFontScaleV433(this.value)" class="flex-1 accent-amber-500">
+                                <span class="text-lg font-extrabold text-stone-400">A</span>
                             </div>
-                            <p class="text-[10px] text-stone-400 font-bold">只影響這台裝置的顯示大小，紀錄不受影響。</p>
+                            <p class="text-[10px] text-stone-400 font-bold">拉動即時預覽，100% 是標準大小。只影響這台裝置，紀錄不受影響。</p>
                         </div>
                         <!-- v132：微音效開關 -->
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
@@ -2986,7 +2986,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); if (fs426 === 'lg'
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v432</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v434</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3689,7 +3689,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v432';
+        const APP_VERSION = 'v434';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -13103,17 +13103,22 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
             }
         } catch (e) {}
     };
-    window.setFontScaleV426 = function (scale) {
+    window.setFontScaleV433 = function (pct) {
         try {
-            localStorage.setItem('ev_life_font_scale', scale);
-            document.documentElement.style.fontSize = scale === 'lg' ? '17.5px' : scale === 'xl' ? '19px' : '';
-            ['std', 'lg', 'xl'].forEach(function (k) {
-                var b = document.getElementById('fontScale-' + k);
-                if (b) b.className = 'flex-1 py-2 rounded-2xl transition-colors' + (k === scale ? ' bg-amber-400 dark:bg-amber-500 text-stone-900 shadow-sm' : ' text-stone-500 dark:text-stone-400');
-            });
+            pct = Math.min(125, Math.max(90, parseInt(pct, 10) || 100));
+            localStorage.setItem('ev_life_font_scale', String(pct));
+            document.documentElement.style.fontSize = pct === 100 ? '' : (16 * pct / 100) + 'px';
+            var label = document.getElementById('fontScaleLabel');
+            if (label) label.textContent = pct + '%';
+            var slider = document.getElementById('fontScaleSlider');
+            if (slider && parseInt(slider.value, 10) !== pct) slider.value = pct;
         } catch (e) {}
     };
-    window.setFontScaleV426(localStorage.getItem('ev_life_font_scale') || 'std');
+    (function () {
+        var saved = localStorage.getItem('ev_life_font_scale');
+        var pct = saved === 'lg' ? 110 : saved === 'xl' ? 120 : parseInt(saved, 10);
+        window.setFontScaleV433(isFinite(pct) ? pct : 100);
+    })();
     window.addEventListener('online', function () { if (window.updateSyncUiStatus) window.updateSyncUiStatus(); });
     window.addEventListener('offline', function () { if (window.updateSyncUiStatus) window.updateSyncUiStatus(); });
     if (window.updateSyncUiStatus) window.updateSyncUiStatus();
@@ -13148,7 +13153,7 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
             });
             var row = null;
             for (var r = 0; r < data.rows.length; r++) {
-                if (String(data.rows[r][idx.op] || '').toUpperCase().indexOf(brand) >= 0) { row = data.rows[r]; break; }
+                if (String(data.rows[r][idx.op] || '').toUpperCase().indexOf(brand.toUpperCase()) >= 0) { row = data.rows[r]; break; }
             }
             if (!row) return null;
             var name = String(stationName || '');
