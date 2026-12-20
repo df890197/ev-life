@@ -2390,7 +2390,7 @@ header{ background-color:transparent !important; }
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v422</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v424</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2968,7 +2968,7 @@ header{ background-color:transparent !important; }
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v422</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v424</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3671,7 +3671,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v422';
+        const APP_VERSION = 'v424';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -12076,11 +12076,35 @@ function updateAbrpElevScrub(pct) {
         const greet = document.getElementById('v130Greeting');
         if (greet) {
             const h = new Date().getHours();
-            greet.textContent = h >= 5 && h < 11 ? '☀️ 早安！今天想開去哪裡？'
-                : h >= 11 && h < 14 ? '🌤️ 午安！出發前先看一下電量吧'
-                : h >= 14 && h < 18 ? '⛅ 下午好，來規劃下一趟旅程吧'
-                : h >= 18 && h < 23 ? '🌙 晚安，今天的旅程辛苦了'
-                : '🌌 夜深了，早點休息，明天再出發';
+            const seed = Math.floor(Date.now() / 3600000);
+            const pick = arr => arr[seed % arr.length];
+            const weekend = [0, 6].includes(new Date().getDay());
+            greet.textContent = h >= 5 && h < 11 ? pick(weekend ? ['☀️ 早安！假日去哪？', '🌅 假日早安，慢慢來', '🚗 早安，出門走走'] : ['☀️ 早安！今天去哪？', '🌅 早安，出發吧', '🚗 早安，電量看一下', '☕ 早安，先喝杯咖啡', '🔋 早安，滿電出發'])
+                : h >= 11 && h < 14 ? pick(['🌤️ 午安！看一下電量', '🍱 午安，吃飽再出發', '🚗 午安，今天去哪？', '☀️ 午安，曬曬太陽', '🔋 午安，補電了嗎'])
+                : h >= 14 && h < 18 ? pick(['⛅ 下午好，規劃旅程', '🚗 下午好，出發吧', '🗺️ 下午好，去哪走走', '☕ 下午茶時間', '🌇 下午好，夕陽快來了'])
+                : h >= 18 && h < 23 ? pick(['🌙 晚安，辛苦了', '🌙 晚安，早點休息', '🚗 晚安，平安到家', '🍜 晚安，吃晚餐了嗎', '🔋 晚安，記得充電'])
+                : pick(['🌌 夜深了，早點休息', '🌌 夜深了，明天再出發', '🦉 夜貓子還沒睡']);
+            window.updateGreetByWeather = function (txt) {
+                try {
+                    const seed2 = Math.floor(Date.now() / 3600000);
+                    const pick2 = arr => arr[seed2 % arr.length];
+                    const tempM = String(txt).match(/(-?\d+)°C/);
+                    const temp = tempM ? parseInt(tempM[1], 10) : null;
+                    const fest = document.documentElement.getAttribute('data-festival');
+                    const festGreet = { christmas: ['🎄 聖誕快樂！', '🎅 聖誕快樂，出發吧'], newyear: ['🎆 新年快樂！', '🎉 跨年快樂！'], cny: ['🧧 新年快樂！', '🧧 恭喜發財！'], lantern: ['🏮 元宵快樂！'], dragonboat: ['🐲 端午安康'], midautumn: ['🌕 中秋快樂！'], halloween: ['🎃 萬聖節快樂'] }[fest];
+                    let g = null;
+                    if (/⛈️|🌩️/.test(txt)) g = pick2(['⛈️ 雷雨，路上小心', '⛈️ 打雷了，慢慢開', '⚡ 雷雨天，別趕路']);
+                    else if (/🌧️|🌦️/.test(txt)) g = pick2(['🌧️ 下雨天，慢慢開', '🌧️ 雨天，留意路況', '☔ 下雨，記得帶傘', '🌧️ 雨天，電耗留意', '💧 路面濕，小心開']);
+                    else if (/❄️|🌨️/.test(txt)) g = pick2(['❄️ 好冷，注意保暖', '❄️ 下雪了，慢慢開']);
+                    else if (/🌫️/.test(txt)) g = pick2(['🌫️ 有霧，開霧燈', '🌫️ 霧大，拉開車距']);
+                    else if (festGreet) g = pick2(festGreet);
+                    else if (temp !== null && temp <= 15) g = pick2(['🧥 天冷，留意電耗', '🧥 冷氣團，穿暖一點', '🥶 好冷，暖氣開好', '🧣 天冷，圍巾戴好', '🔋 低溫，電量掉較快']);
+                    else if (temp !== null && temp >= 32) g = pick2(['🥵 天熱，留意電耗', '🥵 好熱，冷氣開好', '☀️ 太陽大，防曬喔', '🧊 天熱，多喝水', '🌡️ 高溫，留意胎壓']);
+                    else if (/☀️|🌤️/.test(txt)) g = pick2(['☀️ 天氣好，出發吧', '☀️ 好天氣，去走走', '🌤️ 天氣不錯喔', '🚗 晴天，適合兜風', '😎 陽光好，心情好']);
+                    else if (/☁️|⛅/.test(txt)) g = pick2(['☁️ 陰天，適合出門', '⛅ 涼涼的，出發吧', '☁️ 沒太陽，不曬', '🚗 陰天，慢慢開']);
+                    if (g) greet.textContent = g;
+                } catch (e) {}
+            };
             let greeted = false;
             const startGreet = () => { if (greeted) return; greeted = true; typeInto(greet, null); };
             const splash = document.getElementById('appSplashScreen');
@@ -12109,6 +12133,7 @@ function updateAbrpElevScrub(pct) {
         var safe = String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;');
         el.innerHTML = safe.replace(/(☀️|🌤️|⛅|☁️|🌫️|🌦️|🌧️|⛈️|🌩️|❄️|🌨️)/, function (m) { return '<span class="v417-wx v417-wx-' + cls[m] + '">' + m + '</span>'; });
         el.style.display = '';
+        if (window.updateGreetByWeather) window.updateGreetByWeather(txt);
     }
     function readJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     var cache = readJson('ev_life_greet_weather4');
