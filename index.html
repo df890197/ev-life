@@ -688,6 +688,11 @@ input[type="number"] {
         })();
     </script>
 
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://maps.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://script.google.com">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
 // v232：Chart.js 延後載入（只有分析頁用得到，開 App 時不再下載；點進分析頁才載入並重畫；載入失敗時既有守衛會跳過圖表、不報錯）
@@ -2398,7 +2403,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v436</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v440</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2582,6 +2587,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <h2 class="text-base md:text-xl font-extrabold flex items-center gap-2">
                         <span class="bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 w-7 h-7 md:w-8 md:h-8 rounded-2xl flex items-center justify-center text-xs md:text-sm">📊</span>
                         趨勢分析
+                        <button type="button" onclick="makeMonthlyReportV438()" class="ml-1 px-3 py-1.5 rounded-3xl bg-amber-400 dark:bg-amber-500 text-stone-900 text-[11px] font-extrabold shadow-sm active:scale-95 transition">🖼️ 月報圖卡</button>
                     </h2>
 
                     <div class="flex flex-col gap-2 w-full sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -2986,7 +2992,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v436</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v440</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3394,6 +3400,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <!-- 建議卡片 -->
                     <div id="abrpRecommendationCard" class="p-4 rounded-[2rem] border text-xs leading-relaxed space-y-2"></div>
                     <div id="windImpactLine" class="hidden mt-2 px-3.5 py-2.5 rounded-3xl border border-stone-200 dark:border-stone-700/60 bg-white/60 dark:bg-white/5 text-[11px] leading-relaxed text-stone-600 dark:text-stone-300"></div>
+                    <div id="routeWeatherLine" class="hidden mt-2 px-3.5 py-2.5 rounded-3xl border border-sky-200 dark:border-sky-800/60 bg-sky-50/70 dark:bg-sky-950/30 text-[11px] font-bold leading-relaxed text-sky-800 dark:text-sky-300"></div>
                     <div id="fx160SkyStrip" class="hidden mt-2 h-7 rounded-3xl items-center justify-between px-2 shadow-sm" style="display:none;"></div>
                     <!-- 🎯 目的地景點充電專用推薦卡片 (預設隱藏，若目的地為景點且有充電站才亮出) -->
                     <div id="abrpDestPoiCard" class="hidden"></div>
@@ -3690,7 +3697,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v436';
+        const APP_VERSION = 'v440';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -8600,6 +8607,7 @@ function isTouristOrPoiDestination(placeName = '', placeTypes = []) {
 
 // 🎯 2. 探測目的地周邊 800m 停車場/充電樁（排除特斯拉、支援槍頭相容性、區分快慢充情境）
 function searchDestinationCharging(destLatLng, destName) {
+    try { if (window.routeWeatherV439) window.routeWeatherV439(destLatLng, destName); } catch (e) {}
     const cardEl = document.getElementById('abrpDestPoiCard');
     if (!cardEl || !abrpMap || !window.google?.maps?.places) return;
 
@@ -10235,7 +10243,7 @@ function planChargingStops({ totalDistanceKm, startSoc, batteryCapacity, realEff
             // 起點電量已低於底線：出發前先充一站（km 0）
             if (stops.length === 0) {
                 const kwh0 = ((target - soc) / 100) * batteryCapacity;
-                stops.push({ index: 1, atKm: 0, arrivalSoc: Math.round(soc), departSoc: target, chargeKwh: Math.round(kwh0 * 10) / 10, chargeMinutes: Math.round((kwh0 / 100) * 60) });
+                stops.push({ index: 1, atKm: 0, arrivalSoc: Math.round(soc), departSoc: target, chargeKwh: Math.round(kwh0 * 10) / 10, chargeMinutes: (window.chargeMinutesV437 ? window.chargeMinutesV437(soc, target, 100, batteryCapacity) : Math.round((kwh0 / 100) * 60)) });
                 soc = target;
                 continue;
             }
@@ -10244,7 +10252,7 @@ function planChargingStops({ totalDistanceKm, startSoc, batteryCapacity, realEff
         cumKm += legKm;
         remainingKm -= legKm;
         const chargeKwh = ((target - floor) / 100) * batteryCapacity;
-        stops.push({ index: stops.length + 1, atKm: Math.round(cumKm * 10) / 10, arrivalSoc: Math.round(floor), departSoc: target, chargeKwh: Math.round(chargeKwh * 10) / 10, chargeMinutes: Math.round((chargeKwh / 100) * 60) });
+        stops.push({ index: stops.length + 1, atKm: Math.round(cumKm * 10) / 10, arrivalSoc: Math.round(floor), departSoc: target, chargeKwh: Math.round(chargeKwh * 10) / 10, chargeMinutes: (window.chargeMinutesV437 ? window.chargeMinutesV437(floor, target, 100, batteryCapacity) : Math.round((chargeKwh / 100) * 60)) });
         soc = target;
     }
     const incomplete = remainingKm > reachableKm(soc) + 1e-9;
@@ -10270,7 +10278,7 @@ function buildChainedStopPlan(firstStation, ctx) {
         const arr = Math.max(0, Math.round(arrivalSoc));
         const chargeKwh = Math.max(0, ((target - arr) / 100) * cap);
         const kw = (station && station.specs && station.specs.maxKw) ? station.specs.maxKw : 100;
-        return { index, atKm: Math.round(atKm * 10) / 10, arrivalSoc: arr, departSoc: target, chargeKwh: Math.round(chargeKwh * 10) / 10, chargeMinutes: Math.round((chargeKwh / kw) * 60), stationName: station ? station.name : null, avail: (station && station.specs && station.specs.availability) ? { available: station.specs.availability.available, total: station.specs.availability.total } : null };
+        return { index, atKm: Math.round(atKm * 10) / 10, arrivalSoc: arr, departSoc: target, chargeKwh: Math.round(chargeKwh * 10) / 10, chargeMinutes: (window.chargeMinutesV437 ? window.chargeMinutesV437(arr, target, kw, cap) : Math.round((chargeKwh / kw) * 60)), stationName: station ? station.name : null, avail: (station && station.specs && station.specs.availability) ? { available: station.specs.availability.available, total: station.specs.availability.total } : null };
     };
     const stops = [];
     const firstKm = firstStation.kmFromStart || 0;
@@ -10875,7 +10883,7 @@ function renderStationCardForIndex(candidates, selectedIdx, ctx) {
         // 未確認（maxKw 為 null）不顯示精確時間，避免誤導。
         // 注意：時間以站點峰值功率估算（最佳情況，實際充電因曲線＋車輛上限會更慢）。
         const neededKwh = AppState.batteryCapacity * ((80 - ctx.userTargetSoc) / 100);
-        const chargingMinutes = specs.maxKw ? Math.round((neededKwh / specs.maxKw) * 60) : null;
+        const chargingMinutes = specs.maxKw ? (window.chargeMinutesV437 ? window.chargeMinutesV437(ctx.userTargetSoc, 80, specs.maxKw, AppState.batteryCapacity) : Math.round((neededKwh / specs.maxKw) * 60)) : null;
 
         const stationLoc = new google.maps.LatLng(selectedStation.lat, selectedStation.lng);
         // v238: 導航一律用座標（App 驗算繞路／距離用的那組），不再用 place_id：
@@ -13280,6 +13288,115 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
         if (typeof showToast === 'function') showToast(window.ninePriorityOnV436() ? '已開啟九大業者優先，重新規劃生效' : '已關閉九大業者優先', false, 2000);
     };
     paint();
+})();
+</script>
+<script>
+// v437：n⁷ 充電曲線估時（依 SOC 區間車端上限，站點功率封頂）
+(function () {
+    var BANDS = [[0, 20, 135], [20, 50, 120], [50, 70, 90], [70, 80, 60], [80, 90, 40], [90, 100, 25]];
+    window.chargeMinutesV437 = function (fromSoc, toSoc, stationKw, capacity) {
+        try {
+            var from = Math.max(0, Math.min(100, fromSoc)), to = Math.max(0, Math.min(100, toSoc));
+            if (to <= from || !stationKw || !capacity) return null;
+            var minutes = 0;
+            BANDS.forEach(function (b) {
+                var lo = Math.max(from, b[0]), hi = Math.min(to, b[1]);
+                if (hi <= lo) return;
+                var kwh = capacity * (hi - lo) / 100;
+                minutes += kwh / Math.min(stationKw, b[2]) * 60;
+            });
+            return Math.max(1, Math.round(minutes));
+        } catch (e) { return null; }
+    };
+})();
+</script>
+<script>
+// v438：月報分享圖卡
+window.makeMonthlyReportV438 = function () {
+    try {
+        var recs = (typeof AppState !== 'undefined' && AppState.records) || [];
+        if (!recs.length) { if (typeof showToast === 'function') showToast('還沒有紀錄可以做月報', true); return; }
+        var months = recs.map(function (r) { return String(r.date || '').slice(0, 7); }).filter(Boolean).sort();
+        var month = months[months.length - 1];
+        var inMonth = recs.filter(function (r) { return String(r.date || '').slice(0, 7) === month; });
+        var expense = ['維修保養', '停車費', '通行費', '保險費', '車貸'];
+        var drive = inMonth.filter(function (r) { return expense.indexOf(r.chargeType) < 0 && r.chargeType !== '閒置耗電'; });
+        var km = drive.reduce(function (s, r) { return s + (parseFloat(r.distance) || 0); }, 0);
+        var cap = AppState.batteryCapacity || 57;
+        var consumed = drive.filter(function (r) { return parseFloat(r.startSoc) > parseFloat(r.endSoc); })
+            .reduce(function (s, r) { return s + cap * (parseFloat(r.startSoc) - parseFloat(r.endSoc)) / 100; }, 0);
+        var eff = consumed > 0 ? km / consumed : 0;
+        var charges = inMonth.filter(function (r) { return /充/.test(r.chargeType || ''); });
+        var cost = inMonth.reduce(function (s, r) { return s + (parseFloat(r.cost) || 0); }, 0);
+        var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+        var x = c.getContext('2d');
+        var g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#1c1917'); g.addColorStop(1, '#292524');
+        x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+        x.fillStyle = '#f59e0b'; x.fillRect(0, 0, 1080, 14);
+        x.textAlign = 'center';
+        x.fillStyle = '#fbbf24'; x.font = 'bold 54px sans-serif';
+        x.fillText('⚡ Ev Life 月報', 540, 150);
+        x.fillStyle = '#e7e5e4'; x.font = 'bold 72px sans-serif';
+        x.fillText(month.replace('-', ' 年 ') + ' 月', 540, 270);
+        var rows = [
+            ['🚗 行駛里程', Math.round(km).toLocaleString() + ' km'],
+            ['🔋 平均電耗', eff ? eff.toFixed(2) + ' km/度' : '—'],
+            ['⚡ 充電次數', charges.length + ' 次'],
+            ['💰 本月花費', '$' + Math.round(cost).toLocaleString()],
+            ['📍 每公里成本', km > 0 ? '$' + (cost / km).toFixed(2) + '/km' : '—']
+        ];
+        rows.forEach(function (r, i) {
+            var y = 430 + i * 165;
+            x.fillStyle = 'rgba(255,255,255,0.06)';
+            x.beginPath(); x.roundRect(90, y - 78, 900, 130, 36); x.fill();
+            x.textAlign = 'left'; x.fillStyle = '#a8a29e'; x.font = 'bold 40px sans-serif';
+            x.fillText(r[0], 150, y + 14);
+            x.textAlign = 'right'; x.fillStyle = '#fafaf9'; x.font = 'bold 54px sans-serif';
+            x.fillText(r[1], 930, y + 18);
+        });
+        x.textAlign = 'center'; x.fillStyle = '#78716c'; x.font = '32px sans-serif';
+        x.fillText('LUXGEN n⁷ · Ev Life', 540, 1290);
+        c.toBlob(function (blob) {
+            if (!blob) return;
+            var file = new File([blob], 'ev-life-' + month + '.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: 'Ev Life ' + month + ' 月報' }).catch(function () {});
+            } else {
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+                setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            }
+        }, 'image/png');
+    } catch (e) { if (typeof showToast === 'function') showToast('月報產生失敗', true); }
+};
+</script>
+<script>
+// v439：目的地天氣（Open-Meteo）
+(function () {
+    var WMO = {0:['☀️','晴'],1:['🌤️','大致晴'],2:['⛅','多雲'],3:['☁️','陰'],45:['🌫️','霧'],48:['🌫️','霧'],51:['🌦️','毛毛雨'],53:['🌦️','毛毛雨'],55:['🌦️','毛毛雨'],61:['🌧️','小雨'],63:['🌧️','雨'],65:['🌧️','大雨'],71:['❄️','雪'],73:['❄️','雪'],75:['❄️','大雪'],80:['🌦️','陣雨'],81:['🌦️','陣雨'],82:['🌧️','大陣雨'],95:['⛈️','雷雨'],96:['⛈️','雷雨'],99:['⛈️','雷雨']};
+    window.routeWeatherV439 = function (latLng, destName) {
+        try {
+            var el = document.getElementById('routeWeatherLine');
+            if (!el || !latLng) return;
+            var lat = typeof latLng.lat === 'function' ? latLng.lat() : latLng.lat;
+            var lng = typeof latLng.lng === 'function' ? latLng.lng() : latLng.lng;
+            if (!isFinite(lat) || !isFinite(lng)) return;
+            fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lng + '&current=temperature_2m,weather_code&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FTaipei')
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    var cur = d && d.current; if (!cur) return;
+                    var w = WMO[cur.weather_code] || ['🌡️', ''];
+                    var prob = '';
+                    try {
+                        var hour = new Date().getHours();
+                        var p = d.hourly && d.hourly.precipitation_probability && d.hourly.precipitation_probability[hour];
+                        if (p != null) prob = '・降雨機率 ' + p + '%';
+                    } catch (e) {}
+                    el.textContent = '🌦️ 目的地天氣：' + w[0] + w[1] + ' ' + Math.round(cur.temperature_2m) + '°C' + prob;
+                    el.classList.remove('hidden');
+                }).catch(function () {});
+        } catch (e) {}
+    };
 })();
 </script>
 </body>
