@@ -1816,6 +1816,10 @@ header{ background-color:transparent !important; }
 /* v425：強制更新的 ?v= 快取參數載入後自動清掉，網址保持乾淨 */
 try { var u425 = new URL(location.href); if (u425.searchParams.has('v')) { u425.searchParams.delete('v'); history.replaceState(null, '', u425.pathname + (u425.searchParams.toString() ? '?' + u425.searchParams.toString() : '') + u425.hash); } } catch (e) {}
 </script>
+<script>
+/* v426：字體大小早期套用，避免閃爍 */
+try { var fs426 = localStorage.getItem('ev_life_font_scale'); if (fs426 === 'lg') document.documentElement.style.fontSize = '17.5px'; else if (fs426 === 'xl') document.documentElement.style.fontSize = '19px'; } catch (e) {}
+</script>
 </head>
 <body class="font-sans bg-[#faf8f4] dark:bg-black text-stone-800 dark:text-[#f5f5f4] min-h-screen antialiased selection:bg-cuteMint-200 font-bold relative slashed-zero">
 
@@ -2394,7 +2398,7 @@ try { var u425 = new URL(location.href); if (u425.searchParams.has('v')) { u425.
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v425</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v428</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2835,6 +2839,16 @@ try { var u425 = new URL(location.href); if (u425.searchParams.has('v')) { u425.
                             </div>
                             <p class="text-[10px] text-stone-400 font-bold">「跟隨系統」會跟著手機／電腦的深色模式自動切換；右上角的 ☀️／🌙 按鈕仍可快速手動切換（會改成手動模式）。</p>
                         </div>
+                        <!-- v426：字體大小 -->
+                        <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
+                            <span class="text-xs md:text-sm font-extrabold text-stone-500 dark:text-stone-400">🔠 字體大小</span>
+                            <div class="flex items-center bg-stone-200/70 dark:bg-neutral-900 p-1 rounded-3xl text-xs font-extrabold">
+                                <button type="button" id="fontScale-std" onclick="setFontScaleV426('std')" class="flex-1 py-2 rounded-2xl transition-colors">標準</button>
+                                <button type="button" id="fontScale-lg" onclick="setFontScaleV426('lg')" class="flex-1 py-2 rounded-2xl transition-colors">大</button>
+                                <button type="button" id="fontScale-xl" onclick="setFontScaleV426('xl')" class="flex-1 py-2 rounded-2xl transition-colors">特大</button>
+                            </div>
+                            <p class="text-[10px] text-stone-400 font-bold">只影響這台裝置的顯示大小，紀錄不受影響。</p>
+                        </div>
                         <!-- v132：微音效開關 -->
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-xs md:text-sm font-extrabold text-stone-500 dark:text-stone-400">🔊 微音效</span>
@@ -2972,7 +2986,7 @@ try { var u425 = new URL(location.href); if (u425.searchParams.has('v')) { u425.
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v425</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v428</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3675,7 +3689,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v425';
+        const APP_VERSION = 'v428';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -4739,6 +4753,7 @@ function cacheDOMNodes() {
             // v72：記錄進入新增頁之前的分頁，X 按鈕用來回到上一頁
             if (tabId === 'add' && currentTabId !== 'add') {
                 previousTabBeforeAdd = currentTabId;
+                try { if (window.prefillRecordFormV426) window.prefillRecordFormV426(); } catch (e) {}
             }
 
             // v127：分頁方向感（依 tab 順序：往右的分頁從右進、往左從左進）＋分析頁卡片光澤掃過
@@ -7150,8 +7165,13 @@ window.setupSocSliders = function() {
 
         function updateSyncUiStatus() {
             const dot = document.getElementById('syncStatusDot');
-            if (!AppState.syncUrl && !localStorage.getItem('ev_life_sync_dismissed')) { if(dot) dot.classList.remove('hidden'); } else { if(dot) dot.classList.add('hidden'); }
+            if (!dot) return;
+            dot.classList.remove('hidden', 'bg-rose-500', 'bg-emerald-500', 'bg-stone-400', 'animate-pulse');
+            if (!AppState.syncUrl) { dot.classList.add('bg-rose-500', 'animate-pulse'); dot.title = '尚未設定雲端同步'; }
+            else if (!navigator.onLine) { dot.classList.add('bg-stone-400'); dot.title = '離線中，恢復連線後自動同步'; }
+            else { dot.classList.add('bg-emerald-500'); dot.title = '雲端同步已設定'; }
         }
+        window.updateSyncUiStatus = updateSyncUiStatus;
 
         // v357: merge local + cloud records by id (union; cloud wins on same-id conflict)
         function mergeRecordsV357(localRecs, cloudRecs) {
@@ -10898,6 +10918,24 @@ function renderStationCardForIndex(candidates, selectedIdx, ctx) {
                 : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-700/60 text-[10px] font-mono font-extrabold shadow-sm">🔴 目前無空位${avail158.outOfService ? `（${avail158.outOfService} 樁故障）` : ''}${noteTxt158}</span>`;
         }
 
+        // v427：充電站比價 chip（本站價格＋補至80%估價＋候選中最便宜標示）
+        let priceChipHtml = '';
+        try {
+            const myPrice = window.stationPriceV427 ? window.stationPriceV427(stationName) : null;
+            if (myPrice) {
+                const needKwh = Math.max(0, (80 - estSocAtCurrent) / 100 * AppState.batteryCapacity);
+                const estCost = Math.round(needKwh * myPrice.price);
+                let cheapest = myPrice, cheapestName = stationName, pricedCount = 0;
+                candidates.forEach(c => {
+                    const p = window.stationPriceV427(c.name || '');
+                    if (p) { pricedCount++; if (p.price < cheapest.price) { cheapest = p; cheapestName = c.name; } }
+                });
+                const isCheapest = pricedCount > 1 && cheapest.price >= myPrice.price;
+                priceChipHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-xl ${isCheapest ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/50'} text-[10px] font-mono font-extrabold border shadow-sm">💰 約 ${myPrice.price} 元/度（${myPrice.label}）${needKwh > 0 ? `・補至80%約 $${estCost}` : ''}${isCheapest ? '・候選最便宜' : ''}</span>`
+                    + (!isCheapest && pricedCount > 1 && cheapest.price < myPrice.price ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-xl bg-stone-100 dark:bg-neutral-900 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700 text-[10px] font-bold shadow-sm">💡 換站有更便宜：${escapeHTML(cheapestName)} 約 ${cheapest.price} 元/度</span>` : '');
+            }
+        } catch (e) {}
+
     const stationCardHtml = `
                     <div class="bg-white/90 dark:bg-black/50 p-3 sm:p-3.5 rounded-[2rem] border ${isMustCharge ? 'border-rose-400 dark:border-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.18)]' : (isRestArea ? 'border-amber-400 dark:border-amber-500' : 'border-teal-400')} mt-1 shadow-sm space-y-2.5">
                         ${urgencyNoticeHtml}
@@ -10929,6 +10967,7 @@ function renderStationCardForIndex(candidates, selectedIdx, ctx) {
                                 🔌 槍頭: ${specs.connectorLabel}
                             </span>
                             ${availChipHtml}
+                            ${priceChipHtml}
                             ${isN7AutoChargeStation(stationName) ? `
                             <!-- ⚡ n⁷ 隨插即充標籤 -->
                             <span class="v280-plug-text inline-flex items-center gap-1 px-2 py-0.5 rounded-xl bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/40 text-[10px] font-mono font-extrabold shadow-sm">
@@ -11245,10 +11284,13 @@ window.dismissChangelog = function() {
 };
 // v339：載入動畫共用 spinner
 window._ratesSpinner = function(text) {
-    return '<div class="text-center py-10">'
-        + '<div class="v346-spinner inline-block w-8 h-8 rounded-full border-[3px] border-amber-200 dark:border-amber-800 border-t-amber-500 dark:border-t-amber-400 animate-spin mb-3"></div>'
-        + '<div class="text-stone-400 text-sm font-bold">' + text + '</div>'
+    var card = '<div class="border border-stone-100 dark:border-stone-800 rounded-[2rem] p-4 animate-pulse">'
+        + '<div class="h-4 w-32 rounded-full bg-stone-200 dark:bg-stone-800 mb-3"></div>'
+        + '<div class="h-6 w-24 rounded-full bg-stone-200 dark:bg-stone-800 mb-3"></div>'
+        + '<div class="flex gap-2"><div class="h-12 flex-1 rounded-3xl bg-stone-100 dark:bg-stone-900"></div><div class="h-12 flex-1 rounded-3xl bg-stone-100 dark:bg-stone-900"></div><div class="h-12 flex-1 rounded-3xl bg-stone-100 dark:bg-stone-900"></div></div>'
         + '</div>';
+    return '<div class="space-y-3">' + card + card + card
+        + '<div class="text-center text-stone-400 text-sm font-bold py-2">' + text + '</div></div>';
 };
 window.loadRates = async function(forceRefresh) {
     loadTwHolidays();
@@ -13032,6 +13074,129 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
             }
         }
     } catch (e) {}
+})();
+</script>
+<script>
+// v426：紀錄快速預填＋字體大小＋同步狀態點
+(function () {
+    window.prefillRecordFormV426 = function () {
+        try {
+            if (typeof AppState === 'undefined' || AppState.editingRecordId) return;
+            var recs = (AppState.records || []).filter(function (r) { return isFinite(parseFloat(r.endSoc)); });
+            if (!recs.length) return;
+            var latest = recs.reduce(function (a, b) { return String(b.date) > String(a.date) ? b : a; });
+            var startNum = document.getElementById('inputStartSocNum');
+            var startSlider = document.getElementById('sliderStartSoc');
+            if (startNum && (startNum.value === '' || startNum.value === '20')) {
+                startNum.value = Math.round(parseFloat(latest.endSoc));
+                if (startSlider) startSlider.value = startNum.value;
+                startNum.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            var chargeRecs = recs.filter(function (r) { return r.tag; });
+            if (chargeRecs.length) {
+                var lastCharge = chargeRecs.reduce(function (a, b) { return String(b.date) > String(a.date) ? b : a; });
+                var tagEl = document.getElementById('inputTag');
+                var distEl = document.getElementById('inputDistrict');
+                if (tagEl && !tagEl.value) tagEl.value = lastCharge.tag;
+                if (distEl && !distEl.value && lastCharge.district) distEl.value = lastCharge.district;
+            }
+        } catch (e) {}
+    };
+    window.setFontScaleV426 = function (scale) {
+        try {
+            localStorage.setItem('ev_life_font_scale', scale);
+            document.documentElement.style.fontSize = scale === 'lg' ? '17.5px' : scale === 'xl' ? '19px' : '';
+            ['std', 'lg', 'xl'].forEach(function (k) {
+                var b = document.getElementById('fontScale-' + k);
+                if (b) b.className = 'flex-1 py-2 rounded-2xl transition-colors' + (k === scale ? ' bg-amber-400 dark:bg-amber-500 text-stone-900 shadow-sm' : ' text-stone-500 dark:text-stone-400');
+            });
+        } catch (e) {}
+    };
+    window.setFontScaleV426(localStorage.getItem('ev_life_font_scale') || 'std');
+    window.addEventListener('online', function () { if (window.updateSyncUiStatus) window.updateSyncUiStatus(); });
+    window.addEventListener('offline', function () { if (window.updateSyncUiStatus) window.updateSyncUiStatus(); });
+    if (window.updateSyncUiStatus) window.updateSyncUiStatus();
+})();
+</script>
+<script>
+// v427：充電站比價（品牌對費率表，現時優惠優先，否則現時時段價）
+(function () {
+    var BRANDS = [
+        [/u-?power/i, 'U-POWER'], [/evoasis/i, 'EVOASIS'], [/icharging/i, 'iCHARGING'],
+        [/tail/i, 'TAIL'], [/evalue/i, 'EVALUE'], [/star/i, 'STAR'],
+        [/charging\s*blok/i, 'CHARGING BLOK'], [/mycharge/i, 'MyCharge'], [/yes/i, 'YES']
+    ];
+    function numOf(s) { var m = String(s || '').match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : null; }
+    window.stationPriceV427 = function (stationName) {
+        try {
+            var data = window._lastRatesData;
+            if (!data || !data.rows) { if (window.loadRates && !window._v427RatesAsked) { window._v427RatesAsked = true; window.loadRates(false); } return null; }
+            var brand = null;
+            for (var i = 0; i < BRANDS.length; i++) { if (BRANDS[i][0].test(stationName || '')) { brand = BRANDS[i][1]; break; } }
+            if (!brand) return null;
+            var idx = {};
+            (data.header || []).forEach(function (h, i) {
+                h = String(h || '');
+                if (h.indexOf('業者') >= 0) idx.op = i;
+                else if (h.indexOf('現時優惠') >= 0) idx.cur = i;
+                else if (h.indexOf('尖峰時段') >= 0) idx.win = i;
+                else if (h.indexOf('離峰') >= 0) idx.off = i;
+                else if (h.indexOf('尖峰') >= 0) idx.peak = i;
+                else if (h.indexOf('假日') >= 0) idx.hol = i;
+            });
+            var row = null;
+            for (var r = 0; r < data.rows.length; r++) {
+                if (String(data.rows[r][idx.op] || '').toUpperCase().indexOf(brand) >= 0) { row = data.rows[r]; break; }
+            }
+            if (!row) return null;
+            var promoNum = idx.cur !== undefined ? numOf(row[idx.cur]) : null;
+            if (promoNum && promoNum > 0 && promoNum < 30) return { price: promoNum, label: '現時優惠', brand: brand };
+            if (typeof getCurrentRateType === 'function') {
+                var cur = getCurrentRateType(row[idx.off], row[idx.peak], row[idx.hol], row[idx.win]);
+                var p = numOf(cur.price);
+                if (p && p > 0 && p < 30) return { price: p, label: cur.label, brand: brand };
+            }
+            return null;
+        } catch (e) { return null; }
+    };
+})();
+</script>
+<script>
+// v428：路線比較優勝徽章（最快／抵達電量最高／最短）
+(function () {
+    function parseDur(t) {
+        var h = String(t).match(/(\d+)\s*小時/), m = String(t).match(/(\d+)\s*分/);
+        if (!h && !m) return null;
+        return (h ? parseInt(h[1], 10) * 60 : 0) + (m ? parseInt(m[1], 10) : 0);
+    }
+    function num(id) { var el = document.getElementById(id); if (!el) return null; var m = String(el.textContent).match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; }
+    function refresh() {
+        try {
+            var cards = [];
+            for (var i = 0; i < 3; i++) {
+                var card = document.getElementById('pkCardRoute' + i);
+                if (!card || card.classList.contains('hidden')) continue;
+                var durEl = document.getElementById('pkDuration' + i);
+                cards.push({ i: i, card: card, dur: durEl ? parseDur(durEl.textContent) : null, soc: num('pkSoc' + i), dist: num('pkDist' + i) });
+            }
+            cards.forEach(function (c) {
+                var row = document.getElementById('pkWin' + c.i);
+                if (cards.length < 2) { if (row) row.remove(); return; }
+                var badges = [];
+                var durs = cards.filter(function (x) { return x.dur !== null; });
+                if (durs.length > 1 && c.dur !== null && c.dur === Math.min.apply(null, durs.map(function (x) { return x.dur; }))) badges.push('🏆 最快');
+                var socs = cards.filter(function (x) { return x.soc !== null; });
+                if (socs.length > 1 && c.soc !== null && c.soc === Math.max.apply(null, socs.map(function (x) { return x.soc; }))) badges.push('🔋 最省電');
+                var dists = cards.filter(function (x) { return x.dist !== null; });
+                if (dists.length > 1 && c.dist !== null && c.dist === Math.min.apply(null, dists.map(function (x) { return x.dist; }))) badges.push('📏 最短');
+                if (!badges.length) { if (row) row.remove(); return; }
+                if (!row) { row = document.createElement('div'); row.id = 'pkWin' + c.i; row.className = 'flex flex-wrap gap-1 mt-1.5'; c.card.appendChild(row); }
+                var html = badges.map(function (b) { return '<span class="px-1.5 py-0.5 rounded-lg bg-emerald-500 text-white text-[9px] font-extrabold">' + b + '</span>'; }).join('');
+                if (row.innerHTML !== html) row.innerHTML = html;
+            });
+        } catch (e) {}
+    }
+    setInterval(refresh, 1000);
 })();
 </script>
 </body>
