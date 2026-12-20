@@ -1806,7 +1806,7 @@ html.dark .v106-empty-icon{ background:rgba(255,252,246,.08); box-shadow:inset 0
 .fest-hat{ top:-24px; right:9px; width:58px; z-index:6; transform:rotate(0deg); }
 .fest-corner{ top:-24px; right:9px; width:58px; z-index:6; }
 @media (min-width:768px){ .fest-hat,.fest-corner{ width:68px; right:8px; top:-28px; } }
-html[data-festival] #v130GreetRow{ margin-bottom:38px; }
+html[data-festival] .v169-plate{ margin-top:26px; }
 </style>
 </head>
 <body class="font-sans bg-[#faf8f4] dark:bg-black text-stone-800 dark:text-[#f5f5f4] min-h-screen antialiased selection:bg-cuteMint-200 font-bold relative slashed-zero">
@@ -1834,12 +1834,13 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
     </script>
 
     <header class="sticky top-0 z-40 bg-[#faf8f4]/80 dark:bg-black/80 backdrop-blur-xl pt-[env(safe-area-inset-top)] border-b border-transparent transition-all">
-        <div class="flex items-center justify-between px-4 py-3 max-w-6xl mx-auto">
-            <div class="w-9"></div>
+        <div class="flex items-center justify-between gap-2 px-4 py-3 max-w-6xl mx-auto">
+            <p id="v130Greeting" class="flex-1 min-w-0 text-sm md:text-base font-extrabold text-stone-500 dark:text-stone-400 truncate" aria-live="polite"></p>
             <div class="flex items-center gap-2 bg-stone-900/90 dark:bg-neutral-900/90 backdrop-blur-xl saturate-150 px-1.5 py-1.5 pr-5 rounded-full shadow-md cursor-pointer transition active:scale-95" onclick="switchTab('settings')">
                 <div class="bg-amber-500 v303-pure-chip text-stone-900 px-2.5 py-1 rounded-full text-[10px] font-extrabold">純電</div>
                 <span id="topEvName" class="text-white text-xs font-bold font-mono tracking-wide">LUXGEN n7</span>
             </div>
+            <span id="v130Weather" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span>
             <button onclick="toggleTheme()" class="w-9 h-9 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xl saturate-150 rounded-full flex items-center justify-center shadow-sm border border-white/40 dark:border-white/30 transition active:scale-95">
                 <svg id="themeSunIcon" class="w-4 h-4 text-amber-500 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
                 <svg id="themeMoonIcon" class="w-4 h-4 text-indigo-400 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -1876,7 +1877,6 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
             </div>
 
             <div id="homeStatsContainer" class="v98-home">
-                <div id="v130GreetRow" class="flex items-center justify-between gap-2 mb-3 h-6"><p id="v130Greeting" class="flex-1 min-w-0 text-sm md:text-base font-extrabold text-stone-500 dark:text-stone-400 truncate" aria-live="polite"></p><span id="v130Weather" class="shrink-0 text-xs md:text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/60 dark:bg-white/10 text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-white/10" style="display:none"></span></div>
                 <div class="v169-plate">
                 <div class="hero-image-container v104-hero shadow-sm border border-stone-200 dark:border-stone-800 bg-stone-200 dark:bg-neutral-900 group md:h-72 lg:h-96">
                     <div id="heroScene" class="absolute inset-0" style="display:none" aria-hidden="true">
@@ -2386,7 +2386,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v420</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v421</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2964,7 +2964,7 @@ html[data-festival] #v130GreetRow{ margin-bottom:38px; }
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v420</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v421</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3667,7 +3667,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v420';
+        const APP_VERSION = 'v421';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -12958,7 +12958,7 @@ window.syncHeroScene();
 @keyframes v417sway{ from{ transform:rotate(-14deg); } to{ transform:rotate(14deg); } }
 @keyframes v417flash{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
 #view-home{ position:relative; }
-.v417-fall{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.v417-fall{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:35; }
 .v417-fall span{ position:absolute; top:-24px; animation-name:v417fall; animation-timing-function:linear; animation-iteration-count:infinite; will-change:transform; }
 @keyframes v417fall{ 0%{ transform:translate3d(0,-24px,0) rotate(0deg); } 50%{ transform:translate3d(var(--sway,14px),52vh,0) rotate(160deg); } 100%{ transform:translate3d(0,108vh,0) rotate(320deg); } }
 .cute-progress-car{ animation:v417carBob 1.8s ease-in-out infinite alternate; }
@@ -12974,7 +12974,7 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
         var fest = document.documentElement.getAttribute('data-festival');
         var home = document.getElementById('view-home');
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (fest && home && !reduced && !document.documentElement.classList.contains('lite')) {
+        if (fest && !reduced && !document.documentElement.classList.contains('lite')) {
             var conf = {
                 christmas: ['❄', '#A8D8EA'], newyear: ['✦', '#E3C878'], cny: ['✦', '#D8A24A'],
                 lantern: ['•', '#F0B35E'], dragonboat: ['🍃', ''], midautumn: ['✦', '#E8D9A8'], halloween: ['🦇', '']
@@ -12995,7 +12995,7 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
                     s.style.animationDelay = (-Math.random() * 10) + 's';
                     box.appendChild(s);
                 }
-                home.insertBefore(box, home.firstChild);
+                document.body.appendChild(box);
             }
         }
     } catch (e) {}
