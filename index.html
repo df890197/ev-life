@@ -2404,7 +2404,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v454</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v456</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2998,7 +2998,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v454</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v456</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3703,7 +3703,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v454';
+        const APP_VERSION = 'v456';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -12165,11 +12165,11 @@ function updateAbrpElevScrub(pct) {
             const seed = Math.floor(Date.now() / 3600000);
             const pick = arr => arr[seed % arr.length];
             const weekend = [0, 6].includes(new Date().getDay());
-            greet.textContent = h >= 5 && h < 11 ? pick(weekend ? ['☀️ 早安！假日去哪？', '🌅 假日早安，慢慢來', '🚗 早安，出門走走'] : ['☀️ 早安！今天去哪？', '🌅 早安，出發吧', '🚗 早安，電量看一下', '☕ 早安，先喝杯咖啡', '🔋 早安，滿電出發'])
-                : h >= 11 && h < 14 ? pick(['🌤️ 午安！看一下電量', '🍱 午安，吃飽再出發', '🚗 午安，今天去哪？', '☀️ 午安，曬曬太陽', '🔋 午安，補電了嗎'])
-                : h >= 14 && h < 18 ? pick(['⛅ 下午好，規劃旅程', '🚗 下午好，出發吧', '🗺️ 下午好，去哪走走', '☕ 下午茶時間', '🌇 下午好，夕陽快來了'])
-                : h >= 18 && h < 23 ? pick(['🌙 晚安，辛苦了', '🌙 晚安，早點休息', '🚗 晚安，平安到家', '🍜 晚安，吃晚餐了嗎', '🔋 晚安，記得充電'])
-                : pick(['🌌 夜深了，早點休息', '🌌 夜深了，明天再出發', '🦉 夜貓子還沒睡']);
+            greet.textContent = h >= 5 && h < 11 ? pick(weekend ? ['☀️ 早安！假日想去哪裡走走？', '🌅 假日早安，慢慢來不急著出門', '🚗 早安，電量充足出門走走吧', '🌄 假日早安，先吃個早餐吧', '🎒 假日早安，背包準備好了嗎', '🌤️ 假日早安，今天天氣不錯喔'] : ['☀️ 早安！今天打算去哪裡呢？', '🌅 早安，準備好就出發吧', '🚗 早安，出門前電量看一下', '☕ 早安，先喝杯咖啡再出發', '🔋 早安，滿電出發一路順風', '🌞 早安，新的一天新的旅程', '🚙 早安，路上小心慢慢開喔', '🍳 早安，吃完早餐再出發吧'])
+                : h >= 11 && h < 14 ? pick(['🌤️ 午安！出門前看一下電量', '🍱 午安，吃飽休息一下再出發', '🚗 午安，下午打算去哪裡呢？', '☀️ 午安，曬曬太陽精神好', '🔋 午安，電量夠嗎要補電嗎', '🌞 午安，下午行程安排好了嗎', '🚗 午安，開車記得繫安全帶'])
+                : h >= 14 && h < 18 ? pick(['⛅ 下午好，來規劃下一趟旅程', '🚗 下午好，準備好就出發吧', '🗺️ 下午好，想去哪裡走走呢？', '☕ 下午茶時間，休息一下吧', '🌇 下午好，夕陽快要來了喔', '🚙 下午好，回程電量夠嗎？', '🌤️ 下午好，適合開車兜兜風'])
+                : h >= 18 && h < 23 ? pick(['🌙 晚安，今天開車辛苦了', '🌙 晚安，早點休息明天見', '🚗 晚安，平安到家最重要', '🍜 晚安，晚餐吃飽了嗎？', '🔋 晚安，記得插槍充電喔', '🌃 晚安，夜路開車慢慢來', '🏠 晚安，回家好好休息吧'])
+                : pick(['🌌 夜深了，早點休息養精神', '🌌 夜深了，明天再出發也不遲', '🦉 夜貓子還沒睡，路上小心', '🌙 夜深了，電量夠回家嗎？']);
             window.updateGreetByWeather = function (txt) {
                 try {
                     const seed2 = Math.floor(Date.now() / 3600000);
@@ -12177,17 +12177,17 @@ function updateAbrpElevScrub(pct) {
                     const tempM = String(txt).match(/(-?\d+)°C/);
                     const temp = tempM ? parseInt(tempM[1], 10) : null;
                     const fest = document.documentElement.getAttribute('data-festival');
-                    const festGreet = { christmas: ['🎄 聖誕快樂！', '🎅 聖誕快樂，出發吧'], newyear: ['🎆 新年快樂！', '🎉 跨年快樂！'], cny: ['🧧 新年快樂！', '🧧 恭喜發財！'], lantern: ['🏮 元宵快樂！'], dragonboat: ['🐲 端午安康'], midautumn: ['🌕 中秋快樂！'], halloween: ['🎃 萬聖節快樂'] }[fest];
+                    const festGreet = { christmas: ['🎄 聖誕快樂！今天去哪慶祝？', '🎅 聖誕快樂，開車出發吧'], newyear: ['🎆 新年快樂！新年新旅程', '🎉 跨年快樂！今年也要平安', '🎇 新年快樂，開車去看煙火'], cny: ['🧧 新年快樂！恭喜發財大吉', '🧧 恭喜發財，紅包拿來喔', '🏮 新年快樂，開車回娘家'], lantern: ['🏮 元宵快樂！吃湯圓了嗎？', '🏮 元宵快樂，去看花燈吧'], dragonboat: ['🐲 端午安康，吃粽子了嗎？', '🐲 端午安康，開車去看龍舟'], midautumn: ['🌕 中秋快樂！月亮好圓喔', '🥮 中秋快樂，吃月餅烤肉'], halloween: ['🎃 萬聖節快樂，不給糖就搗蛋', '👻 萬聖節快樂，路上小心喔'] }[fest];
                     let g = null;
-                    if (/⛈️|🌩️/.test(txt)) g = pick2(['⛈️ 雷雨，路上小心', '⛈️ 打雷了，慢慢開', '⚡ 雷雨天，別趕路']);
-                    else if (/🌧️|🌦️/.test(txt)) g = pick2(['🌧️ 下雨天，慢慢開', '🌧️ 雨天，留意路況', '☔ 下雨，記得帶傘', '🌧️ 雨天，電耗留意', '💧 路面濕，小心開']);
-                    else if (/❄️|🌨️/.test(txt)) g = pick2(['❄️ 好冷，注意保暖', '❄️ 下雪了，慢慢開']);
-                    else if (/🌫️/.test(txt)) g = pick2(['🌫️ 有霧，開霧燈', '🌫️ 霧大，拉開車距']);
+                    if (/⛈️|🌩️/.test(txt)) g = pick2(['⛈️ 雷雨天，開車路上要小心', '⛈️ 打雷了，慢慢開別趕路', '⚡ 雷雨天，能不出門就休息', '🌩️ 雷聲大，留意積水路段']);
+                    else if (/🌧️|🌦️/.test(txt)) g = pick2(['🌧️ 下雨天，開車慢慢來喔', '🌧️ 雨天路滑，留意路況喔', '☔ 下雨了，記得帶傘出門', '🌧️ 雨天電耗高，留意電量', '💧 路面濕滑，小心開車喔', '🌦️ 雨勢漸小，等等再出發']);
+                    else if (/❄️|🌨️/.test(txt)) g = pick2(['❄️ 天氣好冷，注意保暖喔', '❄️ 下雪了，開車慢慢來喔', '🧊 路面可能結冰，小心開']);
+                    else if (/🌫️/.test(txt)) g = pick2(['🌫️ 有霧，記得開霧燈喔', '🌫️ 霧很大，拉開安全車距', '🌫️ 能見度低，慢慢開車喔']);
                     else if (festGreet) g = pick2(festGreet);
-                    else if (temp !== null && temp <= 15) g = pick2(['🧥 天冷，留意電耗', '🧥 冷氣團，穿暖一點', '🥶 好冷，暖氣開好', '🧣 天冷，圍巾戴好', '🔋 低溫，電量掉較快']);
-                    else if (temp !== null && temp >= 32) g = pick2(['🥵 天熱，留意電耗', '🥵 好熱，冷氣開好', '☀️ 太陽大，防曬喔', '🧊 天熱，多喝水', '🌡️ 高溫，留意胎壓']);
-                    else if (/☀️|🌤️/.test(txt)) g = pick2(['☀️ 天氣好，出發吧', '☀️ 好天氣，去走走', '🌤️ 天氣不錯喔', '🚗 晴天，適合兜風', '😎 陽光好，心情好']);
-                    else if (/☁️|⛅/.test(txt)) g = pick2(['☁️ 陰天，適合出門', '⛅ 涼涼的，出發吧', '☁️ 沒太陽，不曬', '🚗 陰天，慢慢開']);
+                    else if (temp !== null && temp <= 15) g = pick2(['🧥 天氣冷，留意電耗變化', '🧥 冷氣團來了，穿暖一點', '🥶 好冷喔，暖氣開好開滿', '🧣 天冷風大，圍巾戴好喔', '🔋 低溫天，電量掉得較快', '🧤 天冷手冰，方向盤握好']);
+                    else if (temp !== null && temp >= 32) g = pick2(['🥵 天氣熱，留意電耗變化', '🥵 好熱喔，冷氣開好開滿', '☀️ 太陽很大，記得防曬喔', '🧊 天熱流汗，記得多喝水', '🌡️ 高溫天，留意胎壓變化', '🕶️ 陽光刺眼，墨鏡戴起來']);
+                    else if (/☀️|🌤️/.test(txt)) g = pick2(['☀️ 天氣真好，出發去走走', '☀️ 好天氣，適合開車兜風', '🌤️ 天氣不錯，心情也很好', '🚗 晴空萬里，適合去兜風', '😎 陽光普照，心情跟著好', '🌈 雨過天晴，出門走走吧']);
+                    else if (/☁️|⛅/.test(txt)) g = pick2(['☁️ 陰天涼涼，適合出門走走', '⛅ 天氣涼爽，準備出發吧', '☁️ 沒有太陽，不怕曬傷喔', '🚗 陰天開車，心情也平靜', '🍃 微風徐徐，適合去兜風']);
                     if (g) greet.textContent = g;
                 } catch (e) {}
             };
