@@ -2403,7 +2403,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v444</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v445</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2519,8 +2519,10 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <!-- v91 卡 4：花費 & 備註 -->
                     <section class="v91-card">
                         <div class="v91-card-title"><span class="v91-num">4</span> 💰 花費 & 📝 備註</div>
+                        <div id="actualKwhWrap">
                         <label class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">⚡ 實際充入度數 (選填，充電樁／車機顯示)</label>
                         <input type="number" step="0.01" min="0" id="inputActualKwh" placeholder="例：42.35（不填則用 SOC 推估）" inputmode="decimal" class="w-full px-4 py-3.5 bg-stone-50 dark:bg-black border border-stone-200 dark:border-stone-700 rounded-[2rem] text-base font-mono font-bold focus:outline-none focus:border-teal-400 transition-colors mb-4">
+                        </div>
                         <label id="costLabel" class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">本次花費 (元) - 無則填 0</label>
                         <input type="number" step="1" id="inputCost" required placeholder="0" inputmode="numeric" class="w-full px-4 py-3.5 bg-stone-50 dark:bg-black border border-stone-200 dark:border-stone-700 rounded-[2rem] text-base font-mono font-bold focus:outline-none focus:border-amber-400 transition-colors mb-4">
                         <label class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">備註 (選填)</label>
@@ -2995,7 +2997,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v444</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v445</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3700,7 +3702,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v444';
+        const APP_VERSION = 'v445';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -5428,6 +5430,8 @@ window.setupSocSliders = function() {
             }
 
             const isNonDrive = ['維修保養', '停車費', '通行費', '保險費', '車貸'].includes(type);
+            // v445：實際充入度數只對充電紀錄有意義，行程／閒置／支出不顯示
+            { var akWrap = document.getElementById('actualKwhWrap'); if (akWrap) akWrap.classList.toggle('hidden', !(type.includes('快充') || type.includes('慢充'))); }
 
             if (isNonDrive) {
                 if(DOM.driveInputsArea) DOM.driveInputsArea.classList.add('hidden');
@@ -6954,7 +6958,7 @@ window.setupSocSliders = function() {
                 // v441：有填實際充入度數就用實際值，不再用 SOC×容量推估
                 var actualKwhEl = document.getElementById('inputActualKwh');
                 var actualKwh = actualKwhEl ? parseFloat(actualKwhEl.value) : NaN;
-                if (isFinite(actualKwh) && actualKwh > 0) power = actualKwh; else actualKwh = null;
+                if (isFinite(actualKwh) && actualKwh > 0 && (chargeType.includes('快充') || chargeType.includes('慢充'))) power = actualKwh; else actualKwh = null; // v445：非充電紀錄不套用實際充入度數
             } else {
                 if (!date || isNaN(cost)) { showToast("請填寫日期與花費！", true); if (!date) window.shakeV83(DOM.inputDate); if (isNaN(cost)) window.shakeV83(DOM.inputCost); return; }
             }
@@ -7204,7 +7208,7 @@ window.setupSocSliders = function() {
         // v357: content signature of a record list (sorted by id) — real content compare, not timestamp guess
         function recordsSigV357(recs) {
             return (recs || []).filter(r => r && r.id != null)
-                .map(r => [String(r.id), r.date || '', r.chargeType || '', r.distance || 0, r.power || 0, r.startSoc || 0, r.endSoc || 0, r.cost || 0, r.note || '', r.tag || '', r.district || '', r.temp ?? ''].join('|'))
+                .map(r => [String(r.id), r.date || '', r.chargeType || '', r.distance || 0, r.power || 0, r.startSoc || 0, r.endSoc || 0, r.cost || 0, r.note || '', r.tag || '', r.district || '', r.temp ?? '', r.actualKwh ?? ''].join('|')) // v445：actualKwh 也納入內容比對
                 .sort().join(';;');
         }
         // v361: content signature of the car config — auto-sync must pull config even when records are unchanged
@@ -13420,10 +13424,12 @@ window.makeMonthlyReportV438 = function () {
             var el = document.getElementById('capacityCalibHint');
             if (!el || typeof AppState === 'undefined') return;
             var vals = (AppState.records || []).filter(function (r) {
-                var d = Math.abs((parseFloat(r.endSoc) || 0) - (parseFloat(r.startSoc) || 0));
-                return r.actualKwh != null && parseFloat(r.actualKwh) > 0 && d >= 20;
+                // v445：只算充電紀錄且充電後 SOC 高於充電前，行程／閒置不污染反推
+                var d = (parseFloat(r.endSoc) || 0) - (parseFloat(r.startSoc) || 0);
+                var isChg = r.chargeType && (r.chargeType.includes('快充') || r.chargeType.includes('慢充'));
+                return isChg && r.actualKwh != null && parseFloat(r.actualKwh) > 0 && d >= 20;
             }).map(function (r) {
-                var d = Math.abs(parseFloat(r.endSoc) - parseFloat(r.startSoc));
+                var d = parseFloat(r.endSoc) - parseFloat(r.startSoc);
                 return parseFloat(r.actualKwh) / (d / 100);
             }).sort(function (a, b) { return a - b; });
             if (vals.length < 3) { el.classList.add('hidden'); return; }
