@@ -2405,7 +2405,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v462</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v463</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2482,8 +2482,8 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                                     <div class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-400">°C</div>
                                 </div>
                             </div>
-                            <label class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">🚗 車機自充電後用電 (度／公里)</label>
-                            <div class="flex gap-2">
+                            <label id="carFieldLabel" class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">🚗 車機自充電後用電 (度／公里)</label>
+                            <div id="carFieldRow" class="flex gap-2">
                             <input type="number" step="0.1" min="0" id="inputCarKwh" placeholder="用電度數 例：38.5" inputmode="decimal" class="flex-1 min-w-0 px-4 py-3.5 bg-stone-50 dark:bg-black border border-stone-200 dark:border-stone-700 rounded-[2rem] text-base font-mono font-bold focus:outline-none focus:border-teal-400 transition-colors">
                             <input type="number" step="0.1" min="0" id="inputCarKm" placeholder="里程 例：210" inputmode="decimal" oninput="var d=document.getElementById('inputDistance'); if(d) d.value=this.value;" class="flex-1 min-w-0 px-4 py-3.5 bg-stone-50 dark:bg-black border border-stone-200 dark:border-stone-700 rounded-[2rem] text-base font-mono font-bold focus:outline-none focus:border-amber-400 transition-colors">
                             </div>
@@ -2526,7 +2526,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <section class="v91-card">
                         <div class="v91-card-title"><span class="v91-num">4</span> 💰 花費 & 📝 備註</div>
                         <div id="actualKwhWrap">
-                        <label class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">⚡ 實際充入度數 (選填，充電樁／車機顯示)</label>
+                        <label class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">⚡ 實際充入度數 (選填，充電樁顯示的充入度數)</label>
                         <input type="number" step="0.01" min="0" id="inputActualKwh" placeholder="例：42.35（不填則用 SOC 推估）" inputmode="decimal" class="w-full px-4 py-3.5 bg-stone-50 dark:bg-black border border-stone-200 dark:border-stone-700 rounded-[2rem] text-base font-mono font-bold focus:outline-none focus:border-teal-400 transition-colors mb-4">
                         </div>
                         <label id="costLabel" class="text-xs md:text-sm font-bold text-stone-500 dark:text-stone-400 mb-1.5 block">本次花費 (元) - 無則填 0</label>
@@ -3003,7 +3003,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v462</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v463</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3710,7 +3710,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v462';
+        const APP_VERSION = 'v464';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -5440,6 +5440,8 @@ window.setupSocSliders = function() {
             const isNonDrive = ['維修保養', '停車費', '通行費', '保險費', '車貸'].includes(type);
             // v445：實際充入度數只對充電紀錄有意義，行程／閒置／支出不顯示
             { var akWrap = document.getElementById('actualKwhWrap'); if (akWrap) akWrap.classList.toggle('hidden', !(type.includes('快充') || type.includes('慢充'))); }
+            // v463：車機度數只在充電紀錄顯示；行程只留里程欄；閒置整組隱藏（里程強制 0，不讓殘留值污染總里程）
+            { var cfLabel=document.getElementById('carFieldLabel'), cfRow=document.getElementById('carFieldRow'), ckIn=document.getElementById('inputCarKwh'); var isChg463=type.includes('快充')||type.includes('慢充'); if(cfLabel){cfLabel.classList.toggle('hidden', type==='閒置耗電'); cfLabel.textContent=isChg463?'🚗 車機自充電後用電 (度／公里)':'🚗 行駛里程 (公里)';} if(cfRow) cfRow.classList.toggle('hidden', type==='閒置耗電'); if(ckIn) ckIn.classList.toggle('hidden', !isChg463); }
 
             if (isNonDrive) {
                 if(DOM.driveInputsArea) DOM.driveInputsArea.classList.add('hidden');
@@ -6970,7 +6972,7 @@ window.setupSocSliders = function() {
                 var carKwhEl=document.getElementById('inputCarKwh'), carKmEl=document.getElementById('inputCarKm');
                 var carKwh=carKwhEl?parseFloat(carKwhEl.value):NaN, carKm=carKmEl?parseFloat(carKmEl.value):NaN;
                 if(!(carKwh>0)||!(chargeType.includes('快充')||chargeType.includes('慢充'))) carKwh=null;
-                if(!(carKm>0)) carKm=null; if(carKm!=null) distance=carKm;
+                if(!(carKm>0)) carKm=null; if(isIdleRec){distance=0;carKwh=null;carKm=null;} else if(carKm!=null) distance=carKm; // v463：閒置里程強制 0，車機欄殘留值不帶入
             } else {
                 if (!date || isNaN(cost)) { showToast("請填寫日期與花費！", true); if (!date) window.shakeV83(DOM.inputDate); if (isNaN(cost)) window.shakeV83(DOM.inputCost); return; }
             }
@@ -12194,7 +12196,7 @@ function updateAbrpElevScrub(pct) {
                     const tempM = String(txt).match(/(-?\d+)°C/);
                     const temp = tempM ? parseInt(tempM[1], 10) : null;
                     const fest = document.documentElement.getAttribute('data-festival');
-                    const festGreet = { christmas: ['🎄 聖誕快樂！今天去哪慶祝？', '🎅 聖誕快樂，開車出發吧'], newyear: ['🎆 新年快樂！新年新旅程', '🎉 跨年快樂！今年也要平安', '🎇 新年快樂，開車去看煙火'], cny: ['🧧 新年快樂！恭喜發財大吉', '🧧 恭喜發財，紅包拿來喔', '🏮 新年快樂，開車回娘家'], lantern: ['🏮 元宵快樂！吃湯圓了嗎？', '🏮 元宵快樂，去看花燈吧'], dragonboat: ['🐲 端午安康，吃粽子了嗎？', '🐲 端午安康，開車去看龍舟'], midautumn: ['🌕 中秋快樂！月亮好圓喔', '🥮 中秋快樂，吃月餅烤肉'], halloween: ['🎃 萬聖節快樂，不給糖就搗蛋', '👻 萬聖節快樂，路上小心喔'] }[fest];
+                    const festGreet = { christmas: ['🎄 聖誕快樂！今天去哪慶祝？', '🎅 聖誕快樂，開車出發吧'], newyear: (new Date().getMonth() === 11 ? ['🎆 跨年倒數中，準備迎新年', '🎉 今年最後幾天，平安收尾', '🎇 跨年夜快到了，去看煙火'] : ['🎆 新年快樂！新年新旅程', '🎉 新年快樂！今年也要平安', '🎇 新年快樂，開車去看煙火']), cny: ['🧧 新年快樂！恭喜發財大吉', '🧧 恭喜發財，紅包拿來喔', '🏮 新年快樂，開車回娘家'], lantern: ['🏮 元宵快樂！吃湯圓了嗎？', '🏮 元宵快樂，去看花燈吧'], dragonboat: ['🐲 端午安康，吃粽子了嗎？', '🐲 端午安康，開車去看龍舟'], midautumn: ['🌕 中秋快樂！月亮好圓喔', '🥮 中秋快樂，吃月餅烤肉'], halloween: ['🎃 萬聖節快樂，不給糖就搗蛋', '👻 萬聖節快樂，路上小心喔'] }[fest];
                     let g = null;
                     if (/⛈️|🌩️/.test(txt)) g = pick2(['⛈️ 雷雨天，開車路上要小心', '⛈️ 打雷了，慢慢開別趕路', '⚡ 雷雨天，能不出門就休息', '🌩️ 雷聲大，留意積水路段']);
                     else if (/🌧️|🌦️/.test(txt)) g = pick2(['🌧️ 下雨天，開車慢慢來喔', '🌧️ 雨天路滑，留意路況喔', '☔ 下雨了，記得帶傘出門', '🌧️ 雨天電耗高，留意電量', '💧 路面濕滑，小心開車喔', '🌦️ 雨勢漸小，等等再出發']);
