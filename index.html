@@ -2405,7 +2405,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v472</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v473</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2594,6 +2594,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
         <div id="view-analysis" class="view-section px-4">
             <div class="rpg-card bg-white dark:bg-neutral-900 p-5 sm:p-8 rounded-[2rem]">
                 <div id="capacityCalibHint" class="hidden mb-4 px-4 py-3 rounded-[2rem] border border-teal-200 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/30 text-[11px] md:text-xs font-bold leading-relaxed text-teal-800 dark:text-teal-300"></div>
+                <div id="calibReportV473" class="hidden mb-4 px-4 py-3 rounded-[2rem] border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/70 dark:bg-indigo-950/30 text-[11px] md:text-xs font-bold leading-relaxed text-indigo-800 dark:text-indigo-300"></div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <h2 class="text-base md:text-xl font-extrabold flex items-center gap-2">
                         <span class="bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 w-7 h-7 md:w-8 md:h-8 rounded-2xl flex items-center justify-center text-xs md:text-sm">📊</span>
@@ -3011,7 +3012,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v472</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v473</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3718,7 +3719,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v472';
+        const APP_VERSION = 'v473';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -13570,6 +13571,61 @@ window.makeMonthlyReportV438 = function () {
         if (i) i.value = localStorage.getItem('ev_life_tdx_id') || '';
         if (s) s.value = localStorage.getItem('ev_life_tdx_secret') || '';
     });
+})();
+
+// v473：1 校準報告＋24 衰退預測＋25 充電習慣分析（分析頁，全部用真實紀錄，不猜）
+(function () {
+    function refresh() {
+        try {
+            var el = document.getElementById('calibReportV473');
+            if (!el || typeof AppState === 'undefined') return;
+            var recs = (AppState.records || []).filter(function (r) { return r && r.id !== 'SYSTEM_METADATA' && r.id !== 'CONFIG_METADATA'; });
+            var lines = [];
+            // 1 校準報告：車機度數 vs SOC 推估
+            var carRecs = recs.filter(function (r) { return parseFloat(r.carKwh) > 0 && parseFloat(r.distance) > 0; });
+            if (carRecs.length >= 3) {
+                var ratios = carRecs.map(function (r) { return parseFloat(r.distance) / parseFloat(r.carKwh); }).sort(function (a, b) { return a - b; });
+                var medEff = ratios[Math.floor(ratios.length / 2)];
+                var outliers = carRecs.filter(function (r) { var e = parseFloat(r.distance) / parseFloat(r.carKwh); return Math.abs(e - medEff) / medEff > 0.25; });
+                lines.push('📐 校準報告：車機電耗中位數 ' + medEff.toFixed(2) + ' km/度（' + carRecs.length + ' 筆）' + (outliers.length ? '；⚠️ ' + outliers.length + ' 筆偏離逾 25%（' + outliers.map(function (r) { return r.date; }).join('、') + '），可能含閒置用電或登錄誤差。' : '；無異常偏離。'));
+            } else {
+                lines.push('📐 校準報告：車機度數紀錄 ' + carRecs.length + ' 筆，累積 3 筆後顯示偏差分析。');
+            }
+            // 24 衰退預測：反推容量對日期線性回歸
+            var vals = recs.filter(function (r) {
+                var d = (parseFloat(r.endSoc) || 0) - (parseFloat(r.startSoc) || 0);
+                var isChg = r.chargeType && (r.chargeType.includes('快充') || r.chargeType.includes('慢充'));
+                return isChg && parseFloat(r.actualKwh) > 0 && d >= 20 && r.date;
+            }).map(function (r) { return { t: Date.parse(r.date), cap: parseFloat(r.actualKwh) / ((parseFloat(r.endSoc) - parseFloat(r.startSoc)) / 100) }; })
+              .filter(function (v) { return !isNaN(v.t); }).sort(function (a, b) { return a.t - b.t; });
+            if (vals.length >= 10) {
+                var n = vals.length, sx = 0, sy = 0, sxx = 0, sxy = 0, t0 = vals[0].t;
+                vals.forEach(function (v) { var x = (v.t - t0) / 86400000; sx += x; sy += v.cap; sxx += x * x; sxy += x * v.cap; });
+                var slope = (n * sxy - sx * sy) / (n * sxx - sx * sx); // kWh/day
+                var perYear = slope * 365;
+                if (perYear < -0.05) {
+                    var cur = vals.slice(-10).map(function (v) { return v.cap; }).sort(function (a, b) { return a - b; })[5];
+                    lines.push('📉 衰退預測：反推容量約每年 -' + Math.abs(perYear).toFixed(2) + ' kWh，依此速度一年後約 ' + (cur + perYear).toFixed(1) + ' kWh（健康度約 ' + ((cur + perYear) / 57.7 * 100).toFixed(1) + '%）。僅依目前 ' + n + ' 筆趨勢，紀錄越多越準。');
+                } else {
+                    lines.push('📉 衰退預測：目前 ' + n + ' 筆反推容量趨勢平穩，未見明顯衰退（年變化 ' + (perYear >= 0 ? '+' : '') + perYear.toFixed(2) + ' kWh，在誤差範圍內）。');
+                }
+            }
+            // 25 充電習慣
+            var chg = recs.filter(function (r) { return r.chargeType && (r.chargeType.includes('快充') || r.chargeType.includes('慢充')); });
+            if (chg.length >= 5) {
+                var fast = chg.filter(function (r) { return r.chargeType.includes('快充'); }).length;
+                var endSocs = chg.map(function (r) { return parseFloat(r.endSoc); }).filter(function (v) { return !isNaN(v); });
+                var avgEnd = endSocs.reduce(function (a, b) { return a + b; }, 0) / endSocs.length;
+                var over90 = endSocs.filter(function (v) { return v > 90; }).length;
+                var lowStart = chg.filter(function (r) { return parseFloat(r.startSoc) < 20; }).length;
+                lines.push('🔌 充電習慣：快充佔 ' + Math.round(fast / chg.length * 100) + '%（' + fast + '/' + chg.length + ' 次），平均充到 ' + avgEnd.toFixed(0) + '%，充超過 90% 有 ' + over90 + ' 次，低於 20% 才充有 ' + lowStart + ' 次。LFP 電池偶爾充滿有助 SOC 校準。');
+            }
+            el.innerHTML = lines.join('<br>');
+            el.classList.remove('hidden');
+        } catch (e) {}
+    }
+    setInterval(refresh, 3000);
+    refresh();
 })();
 </script>
 </body>
