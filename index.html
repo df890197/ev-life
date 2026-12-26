@@ -2405,7 +2405,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v470</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v472</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -3011,7 +3011,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v470</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v472</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3718,7 +3718,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v470';
+        const APP_VERSION = 'v472';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -7309,6 +7309,9 @@ window.syncWithCloud = async function(mode = 'auto', isSilent = false) {
                     newLocalRecs = mergeRecordsV357(AppState.records, cloudRecords);
                     applyConfigV357 = recordsSigV357(newLocalRecs) !== recordsSigV357(AppState.records) || (cloudConfig && configSigV357(cloudConfig) !== localConfigSigV357());
                     cloudChangedV357 = recordsSigV357(newLocalRecs) !== recordsSigV357(cloudRecords);
+                    // v470: 本機已貼 TDX Key 但雲端 CONFIG 還沒有時，視為雲端缺資料，觸發補傳；否則 Key 永遠進不了 GAS、還誤報「一致」
+                    const tdxLocalOnlyV470 = !!(localStorage.getItem('ev_life_tdx_id') && localStorage.getItem('ev_life_tdx_secret')) && !(cloudConfig && cloudConfig.tdxId && cloudConfig.tdxSecret);
+                    if (tdxLocalOnlyV470) cloudChangedV357 = true;
                 }
                 const localChangedV357 = newLocalRecs !== null && recordsSigV357(newLocalRecs) !== recordsSigV357(AppState.records);
                 const configChangedV357 = mode === 'auto' && cloudConfig && configSigV357(cloudConfig) !== localConfigSigV357();
@@ -13490,6 +13493,7 @@ window.makeMonthlyReportV438 = function () {
 // v467：TDX 國道服務區即時空位（Key 存本機 localStorage，不寫死程式碼；5 分鐘快取，符合 5 次/分限制）
 (function () {
     var cache = { at: 0, stations: null, live: null, token: null, tokenAt: 0 };
+    var loadPromiseV470 = null;
     function creds() { return { id: localStorage.getItem('ev_life_tdx_id') || '', secret: localStorage.getItem('ev_life_tdx_secret') || '' }; }
     async function token() {
         if (cache.token && Date.now() - cache.tokenAt < 20 * 60 * 1000) return cache.token;
@@ -13501,6 +13505,11 @@ window.makeMonthlyReportV438 = function () {
     }
     async function load() {
         if (cache.stations && Date.now() - cache.at < 5 * 60 * 1000) return cache;
+        if (loadPromiseV470) return loadPromiseV470;
+        loadPromiseV470 = loadInnerV470();
+        try { return await loadPromiseV470; } finally { loadPromiseV470 = null; }
+    }
+    async function loadInnerV470() {
         var t = await token(); if (!t) return null;
         var h = { Authorization: 'Bearer ' + t };
         var base = 'https://tdx.transportdata.tw/api/basic/v1/EV/';
@@ -13518,6 +13527,7 @@ window.makeMonthlyReportV438 = function () {
         try {
             var el = document.getElementById('tdxAvailChip'); if (!el) return;
             var data = await load(); if (!data) return;
+            if (!el.isConnected || document.getElementById('tdxAvailChip') !== el) return; // v470: 已切換站卡，舊結果不寫入
             // v470：curated 服務區座標與 TDX 差數公里，改以站名配對（核心名＋南北向），座標只當備援
             var core = String(stationName || '').replace(/\s*\(.*?\)\s*/g, '').trim();
             var dir = /南/.test(core) ? '南' : (/北/.test(core) ? '北' : '');
@@ -13538,15 +13548,20 @@ window.makeMonthlyReportV438 = function () {
             var rows = data.live.filter(function (r) { return r.StationID === best.StationID; });
             if (!rows.length) return;
             var avail = rows.filter(function (r) { return r.ConnectorStatus === 1; }).length;
-            var hhmm = new Date(cache.at).toTimeString().slice(0, 5);
-            var byType = function (t) { var rs = rows.filter(function (r) { return r.ConnectorType === t; }); return rs.length ? rs.filter(function (r) { return r.ConnectorStatus === 1; }).length + '/' + rs.length : null; };
+            // v470: 時間用資料本身的 LastUpdateTime（最新一支），沒有才退回抓取時間，不把抓取時間冒充更新時間
+            var srcTimes = rows.map(function (r) { return Date.parse(r.LastUpdateTime || ''); }).filter(function (t) { return !isNaN(t); });
+            var hhmm = new Date(srcTimes.length ? Math.max.apply(null, srcTimes) : cache.at).toTimeString().slice(0, 5);
+            var byType = function (t) { var rs = rows.filter(function (r) { return r.ConnectorType === t; }); return rs.length ? { avail: rs.filter(function (r) { return r.ConnectorStatus === 1; }).length, total: rs.length } : null; };
+            // 交通部資料標準：1 CCS1、2 CCS2、3 CHAdeMO、4 Tesla TPC、5 J1772(Type1)、6 Mennekes(Type2)
+            var typeNames = { 1: 'CCS1', 2: 'CCS2', 3: 'CHAdeMO', 4: 'TPC', 5: 'J1772', 6: 'Type2' };
             var parts = [];
-            var c1 = byType(1), c2 = byType(2);
-            if (c1) parts.push('CCS1 ' + c1);
-            if (c2) parts.push('CCS2 ' + c2);
-            var other = rows.filter(function (r) { return r.ConnectorType !== 1 && r.ConnectorType !== 2; });
+            [1, 2, 3, 4, 5, 6].forEach(function (t) { var v = byType(t); if (v) parts.push(typeNames[t] + ' ' + v.avail + '/' + v.total); });
+            var other = rows.filter(function (r) { return !typeNames[r.ConnectorType]; });
             if (other.length) parts.push('其他槍 ' + other.filter(function (r) { return r.ConnectorStatus === 1; }).length + '/' + other.length);
-            el.textContent = (avail > 0 ? '🟢 TDX 空槍 ' : '🔴 TDX 無空槍 ') + parts.join('・') + '（' + hhmm + '）';
+            // v470: 燈號看 n7 能用的 CCS1；CCS1 全滿但 CCS2 有空槍時不可亮綠燈誤導
+            var ccs1 = byType(1), ccs2 = byType(2);
+            var usableAvail = (ccs1 || ccs2) ? ((ccs1 ? ccs1.avail : 0) + (ccs2 ? ccs2.avail : 0)) : avail; // 使用者有轉接頭，CCS1/CCS2 任一有空槍即綠燈
+            el.textContent = (usableAvail > 0 ? '🟢 TDX 空槍 ' : '🔴 TDX 無空槍 ') + parts.join('・') + '（' + hhmm + '）';
             el.classList.remove('hidden');
         } catch (e) {}
     };
