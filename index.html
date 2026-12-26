@@ -2405,7 +2405,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v463</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v466</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -3003,7 +3003,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v463</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v466</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3710,7 +3710,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v464';
+        const APP_VERSION = 'v466';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -5621,7 +5621,7 @@ window.setupSocSliders = function() {
                     globalKm += parseFloat(rec.distance) || 0;
                     globalCost += cost;
                     totalEnergyCost += cost; 
-                    globalPowerReal += AppState.batteryCapacity * ((rec.consumedSocPercent || 0) / 100);
+                    globalPowerReal += (rec.carKwh > 0 ? parseFloat(rec.carKwh) : AppState.batteryCapacity * ((rec.consumedSocPercent || 0) / 100)); // v466：有車機度數用車機，否則 SOC 推估
                 }
             });
             const globalAvgEff = globalPowerReal > 0 ? (globalKm / globalPowerReal) : 0;
@@ -5992,7 +5992,7 @@ window.setupSocSliders = function() {
             const displayRecords = [...filteredRecords].reverse();
             const scoredRecords = displayRecords.filter(r => !['維修保養', '停車費', '通行費', '保險費', '車貸'].includes(r.chargeType) && r.distance > 5)
                 .map(r => {
-                    const power = AppState.batteryCapacity * ((r.consumedSocPercent || 0) / 100);
+                    const power = (r.carKwh > 0 ? parseFloat(r.carKwh) : AppState.batteryCapacity * ((r.consumedSocPercent || 0) / 100)); // v466：節能評分同卡片口徑
                     const eff = power > 0 ? parseFloat((r.distance / power).toFixed(2)) : 0;
                     return { ...r, eff, score: Math.min(100, Math.max(0, Math.round(60 + (eff - 5.0) * 24))) };
                 });
@@ -13450,12 +13450,23 @@ window.makeMonthlyReportV438 = function () {
                 return isChg && r.actualKwh != null && parseFloat(r.actualKwh) > 0 && d >= 20;
             }).map(function (r) {
                 var d = parseFloat(r.endSoc) - parseFloat(r.startSoc);
-                return parseFloat(r.actualKwh) / (d / 100);
-            }).sort(function (a, b) { return a - b; });
+                return { date: String(r.date || ''), cap: parseFloat(r.actualKwh) / (d / 100) };
+            }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
             if (vals.length < 3) { el.classList.add('hidden'); return; }
-            var median = vals[Math.floor(vals.length / 2)];
+            function med(arr) { var s = arr.slice().sort(function (a, b) { return a - b; }); return s[Math.floor(s.length / 2)]; }
+            var caps = vals.map(function (v) { return v.cap; });
+            var median = med(caps);
             var setting = AppState.batteryCapacity;
-            el.innerHTML = '🔋 容量校準：依 ' + vals.length + ' 筆實際充入度數反推，電池容量約 <b>' + median.toFixed(1) + ' kWh</b>（含充電損耗，實際可用略低）；目前設定 ' + setting + ' kWh。' + (Math.abs(median - setting) >= 2 ? '差距較大，可考慮到設定頁調整容量，預估會更準。' : '與設定接近，不用調整。');
+            var factory = 57.7;
+            var health = median / factory * 100;
+            var trend = '';
+            if (vals.length >= 10) {
+                var recent = med(caps.slice(-10));
+                var earlier = med(caps.slice(0, -10));
+                var diff = recent - earlier;
+                trend = '近 10 筆反推 ' + recent.toFixed(1) + ' kWh（' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + ' vs 先前）。';
+            }
+            el.innerHTML = '🔋 容量校準：依 ' + vals.length + ' 筆實際充入度數反推，電池容量約 <b>' + median.toFixed(1) + ' kWh</b>（含充電損耗，實際可用略低），健康度約 <b>' + health.toFixed(1) + '%</b>（出廠 ' + factory + ' kWh）；目前設定 ' + setting + ' kWh。' + trend + (Math.abs(median - setting) >= 2 ? '差距較大，可考慮到設定頁調整容量，預估會更準。' : '與設定接近，不用調整。');
             el.classList.remove('hidden');
         } catch (e) {}
     }
