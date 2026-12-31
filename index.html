@@ -2365,7 +2365,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
             <div><div class="v169-chap"><span class="no">5</span><h3>每月電耗</h3><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg><svg class="wv" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5" fill="none" stroke="#F7C8D8" stroke-width="3" stroke-linecap="round"/></svg></div></div>
             <div class="v169-chartcard v169-outer"><div id="v169HomeChart"></div><p class="v169-chart-cap">單位 km/度・近 6 個月</p></div>
             <div class="pt-6 pb-4 text-center">
-                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v480</span></div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-500 font-bold">Ev Life · 版本 <span class="app-version-label">v482</span></div>
                 <button onclick="forceAppUpdate()" class="mt-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 underline underline-offset-2">🔄 強制更新 App（紀錄不會不見）</button>
                 <div class="mt-1 text-[10px] text-stone-400 dark:text-stone-500">如果這裡顯示的不是最新版本，點上方按鈕會清除快取並重新載入</div>
             </div>
@@ -2972,7 +2972,7 @@ try { var fs426 = localStorage.getItem('ev_life_font_scale'); var fsPct = fs426 
                     <div id="settings-tab-pwa" class="space-y-6 hidden">
                         <div class="bg-stone-50 dark:bg-black p-5 rounded-[2rem] border border-stone-200 dark:border-stone-700 space-y-3">
                             <span class="text-sm font-extrabold text-stone-700 dark:text-stone-300 block">📦 版本與更新</span>
-                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v480</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">目前開啟的版本是 <b class="text-stone-900 dark:text-white"><span class="app-version-label">v482</span></b>。這個數字就是你現在載入的這份檔案的版本，如果跟最新版不一樣，代表瀏覽器還在用舊快取。</p>
                             <button onclick="forceAppUpdate()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold py-3.5 rounded-3xl transition-all shadow-sm flex justify-center items-center gap-2">🔄 強制更新 App（紀錄不會不見）</button>
                             <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed">點了會先清除 Service Worker 與快取，再帶參數重新載入，確保拿到伺服器上的最新檔案。如果重載後版本還是舊的，代表部署的檔案本身還沒更新。</p>
                         </div>
@@ -3679,7 +3679,7 @@ document.addEventListener('visibilitychange', function () {
         }
 
         // 📦 App 版本：單一來源。畫面版本標籤與 SW 快取名都由此產生，改版時只改這一行。
-        const APP_VERSION = 'v480';
+        const APP_VERSION = 'v482';
         window.APP_VERSION = APP_VERSION;
 
         window.AppState = AppState;
@@ -11506,14 +11506,27 @@ function renderRatesCards(header, rows) {
         // (a) 2026/11/1～12/31、2026/11/1～2026/12/31、2026年11月1日～12月31日
         t = t.replace(/(\d{4})[\/年](\d{1,2})[\/月](\d{1,2})日?\s*[～~–—\-至到]\s*(?:(\d{4})[\/年])?(\d{1,2})[\/月](\d{1,2})日?/g,
             function(m0, y1, mo1, d1, y2, mo2, d2) { ends.push(D(y2 ? +y2 : +y1, +mo2, +d2)); return ' '; });
+        // (a2) 12/22～2027/1/4（起日無年份、迄日有年份；須在 (c) 前處理，
+        // 否則 (c) 會把 2027 誤讀成 27/1，算出隔年才到期）
+        t = t.replace(/(\d{1,2})\/(\d{1,2})\s*[～~–—\-至到]\s*(\d{4})[\/年](\d{1,2})[\/月](\d{1,2})日?/g,
+            function(m0, mo1, d1, y2, mo2, d2) { ends.push(D(+y2, +mo2, +d2)); return ' '; });
         // (b) 至2026/12/31、至12/31、至2026年12月31日
+        // v481：無年份的迄日若落在半年多以後，視為去年的同月同日
+        // （例：1/2 看「至12/31」是去年底已到期，不是今年底；12 月看「至1/31」仍是下個月，不受影響）
         t = t.replace(/[至到]\s*(?:(\d{4})[\/年])?(\d{1,2})[\/月](\d{1,2})日?/g,
-            function(m0, y, mo, d) { ends.push(D(y ? +y : Y, +mo, +d)); return ' '; });
+            function(m0, y, mo, d) {
+                var e = D(y ? +y : Y, +mo, +d);
+                if (!y && e - now > 183 * 86400000) e = D(Y - 1, +mo, +d);
+                else if (!y && now - e > 183 * 86400000) e = D(Y + 1, +mo, +d); // 12 月看「至1/31」是明年 1 月
+                ends.push(e); return ' ';
+            });
         // (c) 10/24–10/26（無年份，視為今年；結束早於開始則跨年）
         t = t.replace(/(\d{1,2})\/(\d{1,2})\s*[～~–—\-]\s*(\d{1,2})\/(\d{1,2})/g,
             function(m0, mo1, d1, mo2, d2) {
                 var e = D(Y, +mo2, +d2);
                 if (e < D(Y, +mo1, +d1)) e = D(Y + 1, +mo2, +d2);
+                // v481：同 (b)，1 月看「12/1–12/31」是去年已到期，不可復活成今年底
+                if (e - now > 183 * 86400000) e = D(e.getFullYear() - 1, +mo2, +d2);
                 ends.push(e); return ' ';
             });
         if (!ends.length) return false;
@@ -11526,7 +11539,7 @@ function renderRatesCards(header, rows) {
         if (!op) return '';
         var win = idx.peakWindow !== undefined ? esc(r[idx.peakWindow]) : '';
         var promoRaw = idx.promo !== undefined ? String(r[idx.promo] || '') : '';
-        var siteItems = promoRaw.split('；').filter(function(s) { return s.indexOf('📍') >= 0; });
+        var siteItems = promoRaw.split('；').filter(function(s) { return s.indexOf('📍') >= 0 && !promoEntryExpired(s); }); // v481：站點優惠同樣過期不顯示
         // v354：黃色優惠每條換行顯示（到期過濾沿用 v353）
         var promoEntries = promoRaw.split('；').filter(function(s) { return s.indexOf('📍') < 0 && !promoEntryExpired(s); });
         var _siteId = 'sp_' + Math.random().toString(36).slice(2, 8);
@@ -11567,7 +11580,7 @@ function renderRatesCards(header, rows) {
             : 'text-stone-500 dark:text-stone-400';
         // v335：現時優惠常駐顯示（不收合）
         var curPromoRaw = idx.currentPromo !== undefined ? String(r[idx.currentPromo] || '').trim() : '';
-        var curPromoHtml = (curPromoRaw && curPromoRaw !== '—') ? '<div class="v345-curpomo mt-2 px-3 py-2 rounded-3xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 text-[11px] md:text-xs text-amber-700 dark:text-amber-300 font-bold">⚡ 現時優惠：' + esc(curPromoRaw) + '</div>' : '';
+        var curPromoHtml = (curPromoRaw && curPromoRaw !== '—' && !promoEntryExpired(curPromoRaw)) ? '<div class="v345-curpomo mt-2 px-3 py-2 rounded-3xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 text-[11px] md:text-xs text-amber-700 dark:text-amber-300 font-bold">⚡ 現時優惠：' + esc(curPromoRaw) + '</div>' : '';
         var _opEsc = op.replace(/'/g, "\\'");
         return '<div class="border border-stone-100 dark:border-stone-800 rounded-[2rem] p-4" data-rate-op="' + op.replace(/"/g, '&quot;') + '">'
             + '<div class="font-extrabold text-sm md:text-base mb-2 flex items-center gap-2">'
@@ -13193,7 +13206,23 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
             // STAR 5.8 只限精選站點且尖峰不適用）。站名對得上優惠範圍才用
             // 優惠價，否則用品牌時段牌價並標明，單站優惠以 App 為準。
             var promoText = idx.cur !== undefined ? String(row[idx.cur] || '') : '';
-            var promoNum = numOf(promoText);
+            // v481：現時優惠文字裡的迄日已過就不再套優惠價（跨年無年份迄日同費率頁規則）
+            var _promoExpired = (function (txt) {
+                var now = new Date(); now.setHours(0, 0, 0, 0);
+                var ends = [], m;
+                var reY = /[～~–—\-至到]\s*(\d{4})[\/年](\d{1,2})[\/月](\d{1,2})日?/g;
+                while ((m = reY.exec(txt))) ends.push(new Date(+m[1], +m[2] - 1, +m[3]));
+                var reN = /[～~–—\-至到]\s*(\d{1,2})\/(\d{1,2})(?!\d)/g;
+                while ((m = reN.exec(txt))) {
+                    var e = new Date(now.getFullYear(), +m[1] - 1, +m[2]);
+                    if (e - now > 183 * 86400000) e = new Date(now.getFullYear() - 1, +m[1] - 1, +m[2]);
+                    else if (now - e > 183 * 86400000) e = new Date(now.getFullYear() + 1, +m[1] - 1, +m[2]);
+                    ends.push(e);
+                }
+                if (!ends.length) return false;
+                return Math.max.apply(null, ends) < now;
+            })(promoText);
+            var promoNum = _promoExpired ? null : numOf(promoText);
             if (promoNum && promoNum > 0 && promoNum < 30) {
                 if (brand === 'U-POWER' && /EVRun/i.test(promoText) && /(士林|中和|新莊中正)/.test(name))
                     return { price: promoNum, label: 'EVRun漫遊優惠', brand: brand };
@@ -13216,7 +13245,7 @@ html.lite .v417-wx, html.lite .cute-progress-car{ animation:none; }
             // v432：EVOASIS 國道服務區離峰 10／平日尖峰 12.5（非星晴價）
             if (brand === 'EVOASIS' && isSvc && typeof getCurrentRateType === 'function') {
                 var curSvc = getCurrentRateType(row[idx.off], row[idx.peak], row[idx.hol], row[idx.win]);
-                return { price: curSvc.label === '尖峰' ? 12.5 : 10, label: '國道服務區' + curSvc.label, brand: brand };
+                return { price: curSvc.label === '尖峰' ? 13.5 : 10, label: '國道服務區' + curSvc.label, brand: brand };
             }
             if (typeof getCurrentRateType === 'function') {
                 var cur = getCurrentRateType(row[idx.off], row[idx.peak], row[idx.hol], row[idx.win]);
